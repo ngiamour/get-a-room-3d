@@ -1,0 +1,4 @@
+repository "GetARoom/GetARoom@147997@cloud"
+  path "/"
+    br "/main"
+    co "/main"
