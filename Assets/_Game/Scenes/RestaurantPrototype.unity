@@ -552,6 +552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarryableItem
   itemName: Box
+  definition: {fileID: 0}
 --- !u!65 &236919164
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1325,6 +1326,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerSpawning
   customerPrefab: {fileID: 1391620372934079019, guid: e57ccce444f79384cb3598608ce1a10b, type: 3}
+  restaurantMenu: {fileID: 11400000, guid: 7e9a0893ee590154b99c160584e5781e, type: 2}
   tables:
   - {fileID: 849079690}
   - {fileID: 665147155}

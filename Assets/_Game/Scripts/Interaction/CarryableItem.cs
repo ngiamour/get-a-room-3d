@@ -6,9 +6,15 @@ using UnityEngine.UIElements;
 public class CarryableItem : MonoBehaviour, IInteractible
 {
     [SerializeField] private string itemName = "Box";
+    [SerializeField] private ItemDefinition definition;
+    public ItemDefinition Definition => definition;
 
     private BoxCollider itemCollider;
-    public string ItemName => itemName;
+
+    public string ItemName =>
+        definition != null
+            ? definition.DisplayName
+            : itemName;
 
     private void Awake()
     {
@@ -19,7 +25,7 @@ public class CarryableItem : MonoBehaviour, IInteractible
     {
         if (player.HeldItem != null)
             return "";
-        return $"Pick up {itemName}";
+        return $"Pick up {ItemName}";
     }
 
     public void Interact(PlayerInteractor player)

@@ -1,0 +1,118 @@
+using UnityEngine;
+using System;
+
+public class CustomerOrder : MonoBehaviour
+{
+    public enum OrderState
+    {
+        None,
+        ReadyToOrder,
+        WaitingForFood,
+        Eating,
+        Completed,
+        Cancelled
+    }
+
+    [Header("Patience")]
+    [SerializeField, Min(1f)] private float orderPatience = 30f;
+    [SerializeField, Min(1f)] private float foodPatience = 60f;
+    
+    [Header("Eating")]
+    [SerializeField, Min(1f)] private float eatingDuration = 12f;
+    
+    [Header("Debug")]
+    [SerializeField] private OrderState state;
+    [SerializeField] private ItemDefinition orderedItem;
+    [SerializeField] private int orderPrice;
+    [SerializeField] private float remainingTime;
+
+    public OrderState State => state;
+    public ItemDefinition OrderedItem => orderedItem;
+    public int OrderPrice => orderPrice;
+    public float RemainingTime => remainingTime;
+
+    public event Action<OrderState> StateChanged;
+
+    public bool IsFinished => state == OrderState.Completed || state == OrderState.Cancelled;
+
+    public bool CreateOrder(RestaurantMenu menu)
+    {
+        if (state != OrderState.None)
+            return false;
+
+        if (menu == null || !menu.TryGetRandomEntry(out var entry))
+        {
+            Debug.LogWarning("No valid menu entries", this);
+
+            CancelOrder();
+            return false;
+        }
+
+        orderedItem = entry.item;
+        orderPrice = entry.price;
+
+        ChangeState(OrderState.ReadyToOrder, orderPatience);
+
+        return true;
+    }
+
+    private void Update()
+    {
+        if(state == OrderState.None || IsFinished)
+            return;
+
+        remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
+        
+        if(remainingTime > 0f)
+            return;
+
+        switch (state)
+        {
+            case OrderState.ReadyToOrder:
+                case OrderState.WaitingForFood:
+                CancelOrder();
+                break;
+            case OrderState.Eating:
+                ChangeState(OrderState.Completed, 0f);
+                break;
+        }
+    }
+
+    public bool TryTakeOrder()
+    {
+        if (state != OrderState.ReadyToOrder)
+            return false;
+
+        ChangeState(OrderState.WaitingForFood, foodPatience);
+
+        return true;
+    }
+
+    public bool TryServe(ItemDefinition item)
+    {
+        if (state != OrderState.WaitingForFood)
+            return false;
+        if (item == null || item != orderedItem)
+            return false;
+
+        ChangeState(OrderState.Eating, eatingDuration);
+
+        return true;
+    }
+
+    public void CancelOrder()
+    {
+        if(IsFinished)
+            return;
+
+        ChangeState(OrderState.Cancelled, 0f);
+    }
+
+    private void ChangeState(OrderState newState, float duration)
+    {
+        state = newState;
+        remainingTime = duration;
+        
+        StateChanged?.Invoke(state);
+    }
+}

@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 [RequireComponent(typeof(NavMeshAgent))]
+[RequireComponent(typeof(CustomerOrder))]
 public class CustomerAgent : MonoBehaviour
 {
     public enum CustomerState
@@ -16,12 +17,16 @@ public class CustomerAgent : MonoBehaviour
     [SerializeField] private Transform body;
 
     [Header("Settings")]
-    [SerializeField] private float waitDuration = 12f;
     [SerializeField] private float navigationTimeout = 35f;
+    
 
     [Header("Runtime Debug")]
     [SerializeField] private CustomerState state;
 
+    private CustomerOrder order;
+    private RestaurantMenu restaurantMenu;
+    public CustomerOrder Order => order;
+    
     private NavMeshAgent agent;
     private RestaurantTable table;
     RestaurantTable.Seat seat;
@@ -38,6 +43,7 @@ public class CustomerAgent : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        order = GetComponent<CustomerOrder>();
 
         agent.avoidancePriority = UnityEngine.Random.Range(35, 65);
         
@@ -45,9 +51,10 @@ public class CustomerAgent : MonoBehaviour
         standingPosistion = body.localPosition;
     }
 
-    public void Initialize(RestaurantTable assignedTable, RestaurantTable.Seat assignedSeat, Vector3 exit)
+    public void Initialize(RestaurantTable assignedTable, RestaurantTable.Seat assignedSeat, Vector3 exit, RestaurantMenu menu)
     {
         table = assignedTable;
+        restaurantMenu = menu;
         seat = assignedSeat;
         exitPosition = exit;
         initialized = true;
@@ -78,7 +85,7 @@ public class CustomerAgent : MonoBehaviour
                 break;
             
             case CustomerState.Seated:
-                if (stateTimer >= waitDuration)
+                if (order.IsFinished)
                     StandUpAndLeave();
                 break;
             
@@ -143,6 +150,8 @@ public class CustomerAgent : MonoBehaviour
 
         state = CustomerState.Seated;
         stateTimer = 0f;
+
+        order.CreateOrder(restaurantMenu);
     }
 
     private void StandUpAndLeave()

@@ -8,6 +8,7 @@ public class CustomerSpawning : MonoBehaviour
     [Header("References")] [SerializeField]
     private CustomerAgent customerPrefab;
 
+    [SerializeField] private RestaurantMenu restaurantMenu;
     [SerializeField] private RestaurantTable[] tables;
     [SerializeField] private Transform entrancePoint;
     [SerializeField] private Transform exitPoint;
@@ -73,7 +74,8 @@ public class CustomerSpawning : MonoBehaviour
                 customer.Initialize(
                     table,
                     table.GetSeat(i),
-                    exitHit.position
+                    exitHit.position,
+                    restaurantMenu
                 );
 
                 if (i < groupSize - 1)
