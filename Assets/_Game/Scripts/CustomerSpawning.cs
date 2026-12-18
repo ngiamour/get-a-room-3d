@@ -18,6 +18,8 @@ public class CustomerSpawning : MonoBehaviour
     [SerializeField, Min(1)] private int maxGroupSize = 2;
     [SerializeField, Min(0.1f)] private float guestSpawnSpacing = 0.8f;
 
+    [SerializeField] private OrderRegistry orderRegistry;
+
     private IEnumerator Start()
     {
         while (true)
@@ -71,6 +73,12 @@ public class CustomerSpawning : MonoBehaviour
                     transform
                 );
 
+                customer.Order.SetContext(
+                    orderRegistry,
+                    table,
+                    i+1
+                    );
+                
                 customer.Initialize(
                     table,
                     table.GetSeat(i),

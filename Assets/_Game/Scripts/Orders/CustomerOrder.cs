@@ -35,6 +35,13 @@ public class CustomerOrder : MonoBehaviour
 
     public bool IsFinished => state == OrderState.Completed || state == OrderState.Cancelled;
 
+    private OrderRegistry registry;
+    public RestaurantTable Table { get; private set; }
+    public int SeatNumber { get; private set; }
+    
+    public float StateDuration { get; private set; }
+    public float RemainingFraction => StateDuration > 0f ? Mathf.Clamp01(remainingTime / StateDuration) : 0f;
+
     public bool CreateOrder(RestaurantMenu menu)
     {
         if (state != OrderState.None)
@@ -83,6 +90,12 @@ public class CustomerOrder : MonoBehaviour
         if (state != OrderState.ReadyToOrder)
             return false;
 
+        if (registry == null)
+        {
+            Debug.LogWarning("OrderRegistry is missing", this);
+            return false;
+        }
+
         ChangeState(OrderState.WaitingForFood, foodPatience);
 
         return true;
@@ -112,7 +125,29 @@ public class CustomerOrder : MonoBehaviour
     {
         state = newState;
         remainingTime = duration;
+        StateDuration = duration;
+
+        if (registry != null)
+        {
+            if(state == OrderState.WaitingForFood)
+                registry.Register(this);
+            else
+                registry.UnRegister(this);
+        }
         
         StateChanged?.Invoke(state);
+    }
+
+    private void OnDestroy()
+    {
+        if(registry != null)
+            registry.UnRegister(this);
+    }
+
+    public void SetContext(OrderRegistry orderRegistry, RestaurantTable table, int seatNumber)
+    {
+        registry = orderRegistry;
+        Table = table;
+        SeatNumber = seatNumber;
     }
 }
