@@ -2,16 +2,20 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+
 public class CustomerSpawning : MonoBehaviour
 {
-    [Header("References")]
-    [SerializeField] private CustomerAgent customerPrefab;
+    [Header("References")] [SerializeField]
+    private CustomerAgent customerPrefab;
+
     [SerializeField] private RestaurantTable[] tables;
     [SerializeField] private Transform entrancePoint;
     [SerializeField] private Transform exitPoint;
 
-    [Header("Setttings")]
-    [SerializeField] private float spawnInterval = 5f;
+    [Header("Setttings")] [SerializeField] private float spawnInterval = 5f;
+    [SerializeField, Min(1)] private int minGroupSize = 1;
+    [SerializeField, Min(1)] private int maxGroupSize = 2;
+    [SerializeField, Min(0.1f)] private float guestSpawnSpacing = 0.8f;
 
     private IEnumerator Start()
     {
@@ -19,45 +23,69 @@ public class CustomerSpawning : MonoBehaviour
         {
             yield return new WaitForSeconds(spawnInterval);
 
-            TrySpawnPair();
+            yield return TrySpawnGroup();
         }
     }
 
-    private void TrySpawnPair()
+    private IEnumerator TrySpawnGroup()
     {
-        Vector3[] spawnPositions = new Vector3[2];
-        Vector3[] exitPositions = new Vector3[2];
+        int minimum = Mathf.Max(1, minGroupSize);
+        int maximum = Mathf.Max(minimum, maxGroupSize);
 
-        for (int i = 0; i < 2; i++)
+        int groupSize = UnityEngine.Random.Range(
+            minimum,
+            maximum + 1
+        );
+
+        if (!NavMesh.SamplePosition(
+                entrancePoint.position,
+                out NavMeshHit spawnHit,
+                0.3f,
+                NavMesh.AllAreas) ||
+            !NavMesh.SamplePosition(
+                exitPoint.position,
+                out NavMeshHit exitHit,
+                0.3f,
+                NavMesh.AllAreas))
         {
-            float offset = i == 0 ? -0.45f : 0.45f;
+            Debug.LogWarning(
+                "Entrance or exit is outside NavMesh."
+            );
 
-            Vector3 spawn = entrancePoint.position + entrancePoint.right * offset;
-            Vector3 exit = exitPoint.position + exitPoint.right * offset;
-
-            if (!NavMesh.SamplePosition(spawn, out NavMeshHit spawnHit, 0.3f, NavMesh.AllAreas) ||
-                !NavMesh.SamplePosition(exit, out NavMeshHit exitHit, 0.3f, NavMesh.AllAreas))
-            {
-                Debug.LogWarning("Entrance or exit is outside NavMesh");
-                return;
-            }
-
-            spawnPositions[i] = spawnHit.position;
-            exitPositions[i] = exitHit.position;
+            yield break;
         }
 
         foreach (RestaurantTable table in tables)
         {
-            if(table == null || !table.TryReserve())
+            if (table == null ||
+                !table.TryReserve(groupSize))
                 continue;
 
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < groupSize; i++)
             {
-                CustomerAgent customer =
-                    Instantiate(customerPrefab, spawnPositions[i], entrancePoint.rotation, transform);
-                customer.Initialize(table, table.GetSeat(i),exitPositions[i]);
+                CustomerAgent customer = Instantiate(
+                    customerPrefab,
+                    spawnHit.position,
+                    entrancePoint.rotation,
+                    transform
+                );
+
+                customer.Initialize(
+                    table,
+                    table.GetSeat(i),
+                    exitHit.position
+                );
+
+                if (i < groupSize - 1)
+                {
+                    yield return new WaitForSeconds(
+                        guestSpawnSpacing
+                    );
+                }
             }
-            return;
+
+            yield break;
         }
+
     }
 }

@@ -1331,6 +1331,9 @@ MonoBehaviour:
   entrancePoint: {fileID: 1795643120}
   exitPoint: {fileID: 670047741}
   spawnInterval: 5
+  minGroupSize: 1
+  maxGroupSize: 2
+  guestSpawnSpacing: 1.2
 --- !u!4 &590273721
 Transform:
   m_ObjectHideFlags: 0
@@ -1864,7 +1867,7 @@ MonoBehaviour:
   m_OverrideTileSize: 0
   m_TileSize: 256
   m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.083333336
+  m_VoxelSize: 0.1
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: d05505b39c5bea34395e97035266a2ce, type: 2}
   m_BuildHeightMesh: 0

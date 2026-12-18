@@ -16,24 +16,27 @@ public class RestaurantTable : MonoBehaviour
     [SerializeField] private int guestsRemaining;
 
     public bool isAvailable => guestsRemaining == 0;
+    public int Capacity => seats.Length;
 
     public Seat GetSeat(int index)
     {
         return seats[index];
     }
 
-    public bool TryReserve()
+    public bool TryReserve(int guestCount)
     {
-        if (!isAvailable || seats.Length != 2)
+        if (!isAvailable || guestCount <= 0 || guestCount > Capacity)
             return false;
 
-        foreach (Seat seat in seats)
+        for (int i = 0; i < guestCount; i++)
         {
+            Seat seat = seats[i];
+
             if (seat == null || seat.seatPose == null || seat.approachPoint == null)
                 return false;
         }
 
-        guestsRemaining = 2;
+        guestsRemaining = guestCount;
         return true;
     }
 

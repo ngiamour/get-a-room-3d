@@ -39,6 +39,8 @@ public class CustomerAgent : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
+        agent.avoidancePriority = UnityEngine.Random.Range(35, 65);
+        
         standingScale = body.localScale;
         standingPosistion = body.localPosition;
     }
