@@ -22,3 +22,6 @@ Unity 6.7 URP, separate from the Phaser game. Values below are test defaults. Ch
 - [ ] Migrate movement to rebindable Input Actions, save bindings, add a pause menu and tune movement acceleration and optional camera effects.
 - [ ] Review HUD clutter, sound cues, character reactions and stylized URP materials after the core loop works.
 - [ ] Test day reports, upgrades, persistence, three consecutive days and a Windows build with new players.
+- [ ] Replace customer text indicators with icon bubbles, patience bars and expressive reactions.
+- [ ] Introduce localization string tables for item names, interaction prompts and UI.
+- [ ] Experiment with additional orders after customers finish eating.

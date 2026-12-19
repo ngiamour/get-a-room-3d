@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 788e1b89584e4654cbbecc17e2a4b409, type: 3}
+  m_Name: SandwichRecipe
+  m_EditorClassIdentifier: Assembly-CSharp::RecipeDefinition
+  ingredients:
+  - {fileID: 11400000, guid: ff26c49bad1446548b5b595d808c137c, type: 2}
+  - {fileID: 11400000, guid: a7f2b1ec5d82f9d4d802e169922ce82a, type: 2}
+  result: {fileID: 11400000, guid: 20af5c1117eecea40b270a150e7f30c3, type: 2}
+  preparationTime: 2
