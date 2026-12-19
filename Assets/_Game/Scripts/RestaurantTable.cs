@@ -8,6 +8,9 @@ public class RestaurantTable : MonoBehaviour
     {
         public Transform seatPose;
         public Transform approachPoint;
+
+        public bool IsReserved { get; internal set; }
+        public CustomerAgent Guest { get; internal set; }
     }
 
     [SerializeField] private Seat[] seats = new Seat[2];
@@ -15,7 +18,22 @@ public class RestaurantTable : MonoBehaviour
     [Header("RuntimeD Debug")]
     [SerializeField] private int guestsRemaining;
 
-    public bool isAvailable => guestsRemaining == 0;
+    public bool isAvailable => AvailableSeats > 0;
+
+    public int AvailableSeats
+    {
+        get
+        {
+            int count = 0;
+            foreach (Seat seat in seats)
+            {
+                if (CanReserveSeat(seat))
+                    count++;
+            }
+
+            return count;
+        }
+    }
     public int Capacity => seats.Length;
 
     public Seat GetSeat(int index)
@@ -23,25 +41,85 @@ public class RestaurantTable : MonoBehaviour
         return seats[index];
     }
 
-    public bool TryReserve(int guestCount)
+    private bool CanReserveSeat(Seat seat)
     {
-        if (!isAvailable || guestCount <= 0 || guestCount > Capacity)
+        return seat != null &&
+               seat.seatPose != null &&
+               seat.approachPoint != null &&
+               !seat.IsReserved;
+    }
+
+    public int GetSeatNumber(Seat seat)
+    {
+        return Array.IndexOf(seats, seat) + 1;
+    }
+
+    public bool TryReserve(
+        int guestCount,
+        out Seat[] reservedSeats)
+    {
+        reservedSeats = null;
+
+        if (guestCount <= 0 ||
+            guestCount > AvailableSeats)
             return false;
 
-        for (int i = 0; i < guestCount; i++)
-        {
-            Seat seat = seats[i];
+        Seat[] selectedSeats = new Seat[guestCount];
 
-            if (seat == null || seat.seatPose == null || seat.approachPoint == null)
-                return false;
+        int found = 0;
+
+        foreach (Seat seat in seats)
+        {
+            if (!CanReserveSeat(seat))
+                continue;
+
+            selectedSeats[found] = seat;
+            found++;
+
+            if (found == guestCount)
+                break;
         }
 
-        guestsRemaining = guestCount;
+        if (found < guestCount)
+            return false;
+
+        foreach (Seat seat in selectedSeats)
+        {
+            seat.IsReserved = true;
+        }
+
+        guestsRemaining += guestCount;
+
+        reservedSeats = selectedSeats;
+
         return true;
     }
 
-    public void GuestsLeft()
+    public bool TryAssignGuest(Seat seat, CustomerAgent guest)
     {
+        if (seat == null ||
+            guest == null ||
+            Array.IndexOf(seats, seat) < 0 ||
+            !seat.IsReserved ||
+            seat.Guest != null)
+            return false;
+
+        seat.Guest = guest;
+
+        return true;
+    }
+
+    public void ReleaseSeat(Seat seat, CustomerAgent guest)
+    {
+        if(seat == null ||
+           Array.IndexOf(seats, seat) < 0 ||
+           !seat.IsReserved ||
+           seat.Guest != guest)
+            return;
+
+        seat.Guest = null;
+        seat.IsReserved = false;
+
         guestsRemaining = Mathf.Max(0, guestsRemaining - 1);
     }
 }

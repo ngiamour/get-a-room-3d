@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.AI;
 using System.Collections;
+using Random = UnityEngine.Random;
 
 public class CustomerSpawning : MonoBehaviour
 {
@@ -13,7 +14,9 @@ public class CustomerSpawning : MonoBehaviour
     [SerializeField] private Transform entrancePoint;
     [SerializeField] private Transform exitPoint;
 
-    [Header("Setttings")] [SerializeField] private float spawnInterval = 5f;
+    [Header("Setttings")]
+    [SerializeField, Min(0.5f)] private float minSpawnInterval = 5f;
+    [SerializeField, Min(0.5f)] private float maxSpawnInterval = 5f;
     [SerializeField, Min(1)] private int minGroupSize = 1;
     [SerializeField, Min(1)] private int maxGroupSize = 2;
     [SerializeField, Min(0.1f)] private float guestSpawnSpacing = 0.8f;
@@ -24,7 +27,10 @@ public class CustomerSpawning : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(spawnInterval);
+            float spawnDelay = Random.Range(Mathf.Min(minSpawnInterval, maxSpawnInterval),
+                Mathf.Max(minSpawnInterval, maxSpawnInterval));
+            
+            yield return new WaitForSeconds(spawnDelay);
 
             yield return TrySpawnGroup();
         }
@@ -57,15 +63,20 @@ public class CustomerSpawning : MonoBehaviour
 
             yield break;
         }
-
+        
         foreach (RestaurantTable table in tables)
         {
             if (table == null ||
-                !table.TryReserve(groupSize))
+                !table.TryReserve(
+                    groupSize,
+                    out RestaurantTable.Seat[] reservedSeats))
                 continue;
 
-            for (int i = 0; i < groupSize; i++)
+            for (int i = 0; i < reservedSeats.Length; i++)
             {
+                RestaurantTable.Seat assignedSeat =
+                    reservedSeats[i];
+
                 CustomerAgent customer = Instantiate(
                     customerPrefab,
                     spawnHit.position,
@@ -76,17 +87,17 @@ public class CustomerSpawning : MonoBehaviour
                 customer.Order.SetContext(
                     orderRegistry,
                     table,
-                    i+1
-                    );
-                
+                    table.GetSeatNumber(assignedSeat)
+                );
+
                 customer.Initialize(
                     table,
-                    table.GetSeat(i),
+                    assignedSeat,
                     exitHit.position,
                     restaurantMenu
                 );
 
-                if (i < groupSize - 1)
+                if (i < reservedSeats.Length - 1)
                 {
                     yield return new WaitForSeconds(
                         guestSpawnSpacing

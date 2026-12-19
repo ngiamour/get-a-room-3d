@@ -26,6 +26,10 @@ public class CustomerAgent : MonoBehaviour
     private CustomerOrder order;
     private RestaurantMenu restaurantMenu;
     public CustomerOrder Order => order;
+
+    public bool IsSeated => initialized && state == CustomerState.Seated;
+    public RestaurantTable CurrentTable => table;
+    public RestaurantTable.Seat CurrentSeat => seat;
     
     private NavMeshAgent agent;
     private RestaurantTable table;
@@ -59,8 +63,14 @@ public class CustomerAgent : MonoBehaviour
         exitPosition = exit;
         initialized = true;
 
-        if (!agent.isOnNavMesh ||
-            !NavMesh.SamplePosition(seat.approachPoint.position, out NavMeshHit hit, 0.35f, agent.areaMask))
+        if (table == null || !table.TryAssignGuest(seat, this))
+        {
+            AbortVisit("Could not assign reserved seat");
+            return;
+        }
+
+            if (!agent.isOnNavMesh ||
+                !NavMesh.SamplePosition(seat.approachPoint.position, out NavMeshHit hit, 0.35f, agent.areaMask))
         {
             AbortVisit("No valid seat approach");
             return;
@@ -164,6 +174,18 @@ public class CustomerAgent : MonoBehaviour
         agent.enabled = true;
         
         BeginWalking(exitPosition,CustomerState.Leaving);
+        ReleaseSeat();
+    }
+
+    private void ReleaseSeat()
+    {
+        if (table != null && seat != null)
+        {
+            table.ReleaseSeat(seat, this);
+        }
+
+        table = null;
+        seat = null;
     }
 
     private void AbortVisit(string reason)
@@ -176,9 +198,12 @@ public class CustomerAgent : MonoBehaviour
     private void CompleteVisit()
     {
         initialized = false;
-        if(table != null)
-            table.GuestsLeft();
-        
+        ReleaseSeat();
         Destroy(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        ReleaseSeat();
     }
 }
