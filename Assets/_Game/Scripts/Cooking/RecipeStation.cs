@@ -41,7 +41,7 @@ public class RecipeStation : MonoBehaviour, IInteractible
 
         return recipe.Result.DisplayName + " (" +
                addedIngredients.Count + "/" +
-               recipe.Ingredients.Length + " ingredients";
+               recipe.Ingredients.Length + ") ingredients";
     }
 
     public void Interact(PlayerInteractor player)

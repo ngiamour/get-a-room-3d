@@ -17,12 +17,42 @@ public class CustomerOrderInteraction : MonoBehaviour, IInteractible
         {
             return "Take Order";
         }
+        
+        if (order.State == CustomerOrder.OrderState.WaitingForFood)
+        {
+            if (player.HeldItem == null)
+                return "";
+            if (player.HeldItem.Definition != order.OrderedItem)
+                return $"Wrong item. Want {order.OrderedItem.DisplayName}";
+
+            return $"Serve {order.OrderedItem.DisplayName}";
+        }
 
         return "";
     }
 
     public void Interact(PlayerInteractor player)
     {
-        order.TryTakeOrder();
+        if (order.State == CustomerOrder.OrderState.ReadyToOrder)
+        {
+            order.TryTakeOrder();
+            return;
+        }
+        
+        if(order.State != CustomerOrder.OrderState.WaitingForFood)
+            return;
+        
+        if(player.HeldItem == null)
+            return;
+
+        ItemDefinition servedItem = player.HeldItem.Definition;
+        
+        if(servedItem == null)
+            return;
+
+        if (order.TryServe(servedItem))
+        {
+            player.TryConsumeHeldItem(servedItem);
+        }
     }
 }

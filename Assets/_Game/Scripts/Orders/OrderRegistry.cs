@@ -6,6 +6,7 @@ public class OrderRegistry : MonoBehaviour
     private readonly List<CustomerOrder> activeOrders = new List<CustomerOrder>();
 
     public IReadOnlyList<CustomerOrder> ActiveOrders => activeOrders;
+    public event System.Action<CustomerOrder> OrderFinished;
 
     public event Action OrdersChanged;
 
@@ -22,5 +23,13 @@ public class OrderRegistry : MonoBehaviour
     {
         if(activeOrders.Remove(order))
             OrdersChanged?.Invoke();
+    }
+
+    public void NotifyOrderFinished(CustomerOrder order)
+    {
+        if (order != null)
+        {
+            OrderFinished?.Invoke(order);
+        }
     }
 }

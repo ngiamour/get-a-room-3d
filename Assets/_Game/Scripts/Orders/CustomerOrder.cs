@@ -10,12 +10,17 @@ public class CustomerOrder : MonoBehaviour
         WaitingForFood,
         Eating,
         Completed,
-        Cancelled
+        Cancelled,
+        Deciding
     }
 
     [Header("Patience")]
     [SerializeField, Min(1f)] private float orderPatience = 30f;
     [SerializeField, Min(1f)] private float foodPatience = 60f;
+    
+    [Header("Deciding")]
+    [SerializeField, Min(0f)] private float minDecisionTime = 3f;
+    [SerializeField, Min(0f)] private float maxDecisionTime = 7f;
     
     [Header("Eating")]
     [SerializeField, Min(1f)] private float eatingDuration = 12f;
@@ -26,6 +31,8 @@ public class CustomerOrder : MonoBehaviour
     [SerializeField] private int orderPrice;
     [SerializeField] private float remainingTime;
 
+    private float orderTakingScore;
+    public int Satisfaction { get; private set; }
     public OrderState State => state;
     public ItemDefinition OrderedItem => orderedItem;
     public int OrderPrice => orderPrice;
@@ -58,13 +65,29 @@ public class CustomerOrder : MonoBehaviour
         orderedItem = entry.item;
         orderPrice = entry.price;
 
-        ChangeState(OrderState.ReadyToOrder, orderPatience);
+        orderTakingScore = 0f;
+        Satisfaction = 0;
+        
+        float decisionTime = UnityEngine.Random.Range(Mathf.Min(minDecisionTime, maxDecisionTime),
+            Mathf.Max(minDecisionTime, maxDecisionTime));
+        
+        ChangeState(OrderState.Deciding,decisionTime);
 
         return true;
     }
 
     private void Update()
     {
+        if (state == OrderState.Deciding)
+        {
+            remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
+            if (remainingTime <= 0f)
+            {
+                ChangeState(OrderState.ReadyToOrder, orderPatience);
+            }
+            return;
+        }
+        
         if(state == OrderState.None || IsFinished)
             return;
 
@@ -96,6 +119,8 @@ public class CustomerOrder : MonoBehaviour
             return false;
         }
 
+        orderTakingScore = Mathf.Clamp01(remainingTime / Mathf.Max(0.01f, StateDuration));
+        
         ChangeState(OrderState.WaitingForFood, foodPatience);
 
         return true;
@@ -108,6 +133,9 @@ public class CustomerOrder : MonoBehaviour
         if (item == null || item != orderedItem)
             return false;
 
+        float foodScore = Mathf.Clamp01(remainingTime / Mathf.Max(0.01f, StateDuration));
+        Satisfaction = Mathf.RoundToInt(100f * (orderTakingScore * 0.4f + foodScore * 0.6f));
+        
         ChangeState(OrderState.Eating, eatingDuration);
 
         return true;
@@ -123,6 +151,7 @@ public class CustomerOrder : MonoBehaviour
 
     private void ChangeState(OrderState newState, float duration)
     {
+        bool wasFinished = IsFinished;
         state = newState;
         remainingTime = duration;
         StateDuration = duration;
@@ -134,8 +163,16 @@ public class CustomerOrder : MonoBehaviour
             else
                 registry.UnRegister(this);
         }
-        
+
+        if (state == OrderState.Cancelled)
+        {
+            Satisfaction = 0;
+        }
         StateChanged?.Invoke(state);
+        if (!wasFinished && IsFinished)
+        {
+            registry?.NotifyOrderFinished(this);
+        }
     }
 
     private void OnDestroy()
