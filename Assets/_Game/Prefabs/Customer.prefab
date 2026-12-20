@@ -418,9 +418,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d07a4c75d4a9e5f43ba4c8af92be0db0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CustomerOrder
-  orderPatience: 30
+  orderPatience: 120
   foodPatience: 60
-  eatingDuration: 12
+  minDecisionTime: 6
+  maxDecisionTime: 12
+  eatingDuration: 30
   state: 0
   orderedItem: {fileID: 0}
   orderPrice: 0
