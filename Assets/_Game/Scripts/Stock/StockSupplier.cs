@@ -12,6 +12,7 @@ public class StockSupplier : MonoBehaviour, IInteractible
         [Min(1)] public int unitCost = 1;
         [Min(0)] public int lowStockThreshold = 1;
         [Min(1)] public int targetStock = 5;
+        [Min(0)] public int dailyStartingStock = 2;
     }
 
     [Header("References")]
@@ -27,6 +28,9 @@ public class StockSupplier : MonoBehaviour, IInteractible
 
     private float nextCheckTime;
 
+    private bool manualRestockAllowed = true;
+    private bool automaticRestockAllowed = true;
+
     private void Start()
     {
         nextCheckTime = Time.time + checkInterval;
@@ -34,7 +38,7 @@ public class StockSupplier : MonoBehaviour, IInteractible
 
     private void Update()
     {
-        if(!automaticRestock)
+        if(!automaticRestock || !automaticRestockAllowed)
             return;
         if(Time.time < nextCheckTime)
             return;
@@ -46,12 +50,61 @@ public class StockSupplier : MonoBehaviour, IInteractible
 
     public string GetPrompt(PlayerInteractor player)
     {
-        return "Replenish supplies";
+        return manualRestockAllowed ? "Replenish supplies" : "";
     }
 
     public void Interact(PlayerInteractor player)
     {
-        Restock(false);
+        if(manualRestockAllowed)
+            Restock(false);
+    }
+
+    public void SetRestockAccess(bool allowManual, bool allowAutomatic)
+    {
+        manualRestockAllowed = allowManual;
+        automaticRestockAllowed = allowAutomatic;
+    }
+
+    public void CollectStockDefinitions(HashSet<ItemDefinition> defs)
+    {
+        if (stockEntries == null)
+        {
+            return;
+        }
+
+        foreach (StockEntry entry in stockEntries)
+        {
+            if (entry != null && entry.item != null)
+            {
+                defs.Add(entry.item);
+            }
+        }
+    }
+
+    public void SpawnDailyStartingStock()
+    {
+        if(deliverySurface == null || stockEntries == null)
+            return;
+        
+        Physics.SyncTransforms();
+
+        foreach (StockEntry entry in stockEntries)
+        {
+            if(entry == null || entry.item == null || entry.item.WorldPrefab == null)
+                continue;
+
+            for (int i = 0; i < entry.dailyStartingStock; i++)
+            {
+                if (!TryFindDeliveryPos(entry.item.WorldPrefab, out Vector3 pos, out Quaternion rot))
+                {
+                    Debug.LogWarning($"Not enough space for initial stock: " +
+                                     entry.item.DisplayName);
+                    break;
+                }
+
+                Instantiate(entry.item.WorldPrefab, pos, rot);
+            }
+        }
     }
 
     private Dictionary<ItemDefinition, int> CountStock()

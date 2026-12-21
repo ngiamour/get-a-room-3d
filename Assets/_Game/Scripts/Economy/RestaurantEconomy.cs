@@ -14,6 +14,8 @@ public class RestaurantEconomy : MonoBehaviour
     public int Balance { get; private set; }
     public int TotalRevenue { get; private set; }
     public int TotalTips { get; private set; }
+    public int TotalExpenses { get; private set; }
+    public int NetProfit => TotalRevenue - TotalExpenses;
     public int CompletedOrders { get; private set; }
     public int CancelledOrders { get; private set; }
 
@@ -88,8 +90,20 @@ public class RestaurantEconomy : MonoBehaviour
         }
 
         Balance -= amount;
+        TotalExpenses += amount;
         Changed?.Invoke();
 
         return true;
+    }
+
+    public void ResetDailyStats()
+    {
+        TotalRevenue = 0;
+        TotalTips = 0;
+        TotalExpenses = 0;
+        CompletedOrders = 0;
+        CancelledOrders = 0;
+        totalSatisfaction = 0;
+        Changed?.Invoke();
     }
 }

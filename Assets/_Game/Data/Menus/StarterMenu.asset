@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RestaurantMenu
   entries:
   - item: {fileID: 11400000, guid: 20af5c1117eecea40b270a150e7f30c3, type: 2}
-    price: 5
+    price: 8
     selectionWeight: 1
   - item: {fileID: 11400000, guid: 99dbccd030298cc4e87258859458e556, type: 2}
-    price: 3
+    price: 4
     selectionWeight: 1

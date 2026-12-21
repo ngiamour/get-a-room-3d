@@ -22,17 +22,36 @@ public class CustomerSpawning : MonoBehaviour
     [SerializeField, Min(0.1f)] private float guestSpawnSpacing = 0.8f;
 
     [SerializeField] private OrderRegistry orderRegistry;
+    
+    public bool AcceptingCustomers { get; private set; }
+    public bool IsSpawningGroup { get; private set; }
+
+    public bool HasPendingCustomers => IsSpawningGroup || GetComponentInChildren<CustomerAgent>(true) != null;
+
+    public void SetAcceptingCustomers(bool accepting)
+    {
+        AcceptingCustomers = accepting;
+    }
 
     private IEnumerator Start()
     {
         while (true)
         {
+            yield return new WaitUntil(() => AcceptingCustomers);
             float spawnDelay = Random.Range(Mathf.Min(minSpawnInterval, maxSpawnInterval),
                 Mathf.Max(minSpawnInterval, maxSpawnInterval));
+            while (AcceptingCustomers && spawnDelay > 0f)
+            {
+                yield return null;
+                spawnDelay -= Time.deltaTime;
+            }
             
-            yield return new WaitForSeconds(spawnDelay);
+            if(!AcceptingCustomers)
+                continue;
 
+            IsSpawningGroup = true;
             yield return TrySpawnGroup();
+            IsSpawningGroup = false;
         }
     }
 
