@@ -188,6 +188,7 @@ GameObject:
   - component: {fileID: 79639872}
   - component: {fileID: 79639874}
   - component: {fileID: 79639875}
+  - component: {fileID: 79639876}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -277,6 +278,27 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 55
   throwSpeed: 7
+--- !u!114 &79639876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79639871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7d9104e0374aec42ad98baa639d442b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRomanceIntervention
+  playerCamera: {fileID: 330585545}
+  romanceManager: {fileID: 996885259}
+  interveneAction: {fileID: 2890165654667063174, guid: 12af7342676740b4d9bb874fe0953a6b, type: 3}
+  interventionDistance: 3
+  interactionMask:
+    serializedVersion: 2
+    m_Bits: 55
+  incorrectInterventionPenalty: 20
+  cooldown: 1
 --- !u!1 &92837565
 GameObject:
   m_ObjectHideFlags: 0
@@ -2968,35 +2990,28 @@ MonoBehaviour:
   compatiblePairChance: 0.65
   minGrowthPerSecond: 0.75
   maxGrowthPerSecond: 1.8
-  suspiciousThreshold: 30
   scanInterval: 0.5
   minCalmTime: 10
   maxCalmTime: 20
-  minIncidentThreshold: 45
-  maxIncidentThreshold: 100
+  incidentCheckInterval: 5
+  baseIncidentChance: 0.04
+  maxIncidentChance: 0.22
   incidentRules:
   - behaviour: 0
-    minTension: 45
+    selectionWeight: 1
     gracePeriod: 10
-    minDuration: 14
-    maxDuration: 22
     violationPoints: 1
     penaltyInterval: 4
   - behaviour: 1
-    minTension: 65
+    selectionWeight: 1
     gracePeriod: 6
-    minDuration: 10
-    maxDuration: 16
     violationPoints: 3
     penaltyInterval: 4
   - behaviour: 2
-    minTension: 85
+    selectionWeight: 1
     gracePeriod: 4
-    minDuration: 8
-    maxDuration: 14
     violationPoints: 5
     penaltyInterval: 4
-  naturalTensionReduction: 40
   minCooldown: 20
   maxCooldown: 35
   violationMeter: {fileID: 247992745}

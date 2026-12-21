@@ -288,4 +288,30 @@ public class RomanceManager : MonoBehaviour
                 compatibility,
                 SampleRange(minCalmTime, maxCalmTime)));
     }
+    
+    public bool TryInterrupt(CustomerAgent customer)
+    {
+        if (customer == null || !customer.IsSeated)
+            return false;
+
+        foreach (RomancePair pair in pairs.Values)
+        {
+            if (!pair.IsEligible ||
+                pair.IsAnyoneEating ||
+                pair.Incident == null)
+                continue;
+
+            if (pair.First != customer &&
+                pair.Second != customer)
+                continue;
+
+            pair.EndIncident(
+                SampleRange(minCooldown, maxCooldown)
+            );
+
+            return true;
+        }
+
+        return false;
+    }
 }
