@@ -35,6 +35,7 @@ public class RestaurantEconomyUI : MonoBehaviour
 
         economyText.text =
             $"Money: {economy.Balance}\n" +
+            $"Tips: {economy.TotalTips}\n" +
             $"Served: {economy.CompletedOrders}\n" +
             $"Lost: {economy.CancelledOrders}\n" +
             $"Satisfaction: {satisfaction}\n";

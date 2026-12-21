@@ -3,10 +3,17 @@ using System;
 public class RestaurantEconomy : MonoBehaviour
 {
     [SerializeField] private OrderRegistry orderRegistry;
+
+    [Header("Tips")] 
+    [SerializeField, Range(0, 99)] private int minTipSatisfaction = 60;
+    [SerializeField, Range(0f, 1f)] private float maxTipRate = 0.25f;
+    
+    
     [SerializeField, Min(0)] private int startingBalance = 100;
     
     public int Balance { get; private set; }
     public int TotalRevenue { get; private set; }
+    public int TotalTips { get; private set; }
     public int CompletedOrders { get; private set; }
     public int CancelledOrders { get; private set; }
 
@@ -46,8 +53,19 @@ public class RestaurantEconomy : MonoBehaviour
 
             int payment = Mathf.Max(0, order.OrderPrice);
 
-            Balance += payment;
-            TotalRevenue += payment;
+            float tipMultiplier = Mathf.InverseLerp(
+                minTipSatisfaction,
+                100f,
+                order.Satisfaction
+            );
+
+            int tip = Mathf.RoundToInt(
+                payment * maxTipRate * tipMultiplier
+            );
+
+            Balance += payment + tip;
+            TotalRevenue += payment + tip;
+            TotalTips += tip;
         }
         else if (order.State == CustomerOrder.OrderState.Cancelled)
         {
