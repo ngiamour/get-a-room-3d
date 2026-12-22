@@ -177,6 +177,98 @@
                     "isPartOfComposite": false
                 }
             ]
+        },
+        {
+            "name": "Customization",
+            "id": "5aca78de-63b0-4ebf-b7a5-10625dddb2f0",
+            "actions": [
+                {
+                    "name": "SelectFurniture",
+                    "type": "Button",
+                    "id": "fa55784d-b82e-4bfe-9750-db1a97d9ad52",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "PointerPosition",
+                    "type": "Value",
+                    "id": "7df537e2-d96a-47dd-822a-569be94164d7",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
+                    "name": "RotateFurniture",
+                    "type": "Button",
+                    "id": "27ae92c2-a3df-4581-8289-c330dc624cda",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "CancelFurniture",
+                    "type": "Button",
+                    "id": "dd727efb-7ea7-4742-8585-479a84eeac57",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "a28c6d50-93d9-42e9-8299-a86574ebde52",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "SelectFurniture",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f460d046-d014-4885-95d8-36ff50aec90c",
+                    "path": "<Pointer>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "PointerPosition",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "c8d9000c-6b62-464f-9885-bc92c75d5e47",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "RotateFurniture",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "61e42b72-8887-4090-86eb-c618ccea3a44",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CancelFurniture",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
         }
     ],
     "controlSchemes": []

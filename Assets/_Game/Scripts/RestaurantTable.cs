@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class RestaurantTable : MonoBehaviour
 {
@@ -14,8 +15,12 @@ public class RestaurantTable : MonoBehaviour
     }
 
     [SerializeField] private Seat[] seats = new Seat[2];
+    private static readonly HashSet<RestaurantTable> activeTables = new HashSet<RestaurantTable>();
+    public static IReadOnlyCollection<RestaurantTable> ActiveTables => activeTables;
+    public static event Action ActiveTablesChanged;
 
-    [Header("RuntimeD Debug")]
+
+    [Header("Runtime Debug")]
     [SerializeField] private int guestsRemaining;
 
     public bool isAvailable => AvailableSeats > 0;
@@ -25,6 +30,8 @@ public class RestaurantTable : MonoBehaviour
         get
         {
             int count = 0;
+            if (seats == null)
+                return 0;
             foreach (Seat seat in seats)
             {
                 if (CanReserveSeat(seat))
@@ -34,11 +41,51 @@ public class RestaurantTable : MonoBehaviour
             return count;
         }
     }
-    public int Capacity => seats.Length;
+
+    public int Capacity =>
+        seats != null ? seats.Length : 0;
 
     public Seat GetSeat(int index)
     {
+        if (index < 0 || index >= Capacity)
+            return null;
+        
         return seats[index];
+    }
+    
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRegistry()
+    {
+        activeTables.Clear();
+        ActiveTablesChanged = null;
+    }
+
+    private void OnEnable()
+    {
+        if (activeTables.Add(this))
+        {
+            ActiveTablesChanged?.Invoke();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if(activeTables.Remove(this))
+            ActiveTablesChanged?.Invoke();
+    }
+
+    public bool HasReservations
+    {
+        get
+        {
+            for (int i = 0; i < Capacity; i++)
+            {
+                if (seats[i] != null && seats[i].IsReserved)
+                    return true;
+            }
+
+            return false;
+        }
     }
 
     private bool CanReserveSeat(Seat seat)
@@ -60,7 +107,7 @@ public class RestaurantTable : MonoBehaviour
     {
         reservedSeats = null;
 
-        if (guestCount <= 0 ||
+        if (!isActiveAndEnabled || guestCount <= 0 ||
             guestCount > AvailableSeats)
             return false;
 

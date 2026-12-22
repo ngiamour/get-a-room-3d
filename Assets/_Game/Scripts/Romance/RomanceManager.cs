@@ -185,10 +185,7 @@ public class RomanceManager : MonoBehaviour
     {
         currentPairs.Clear();
 
-        RestaurantTable[] tables =
-            FindObjectsByType<RestaurantTable>();
-
-        foreach (RestaurantTable table in tables)
+        foreach (RestaurantTable table in RestaurantTable.ActiveTables)
         {
             if (table.gameObject.scene != gameObject.scene)
                 continue;
