@@ -25,8 +25,9 @@ public class CarryableItem : MonoBehaviour, IInteractible
 
     public string GetPrompt(PlayerInteractor player)
     {
-        if (player.HeldItem != null)
-            return "";
+        if (!player.HasFreeInventorySlot)
+            return "Inventory full";
+        
         return $"Pick up {ItemName}";
     }
 

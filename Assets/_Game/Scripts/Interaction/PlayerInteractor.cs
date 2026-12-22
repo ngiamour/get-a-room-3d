@@ -7,9 +7,10 @@ public class PlayerInteractor : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Camera playerCamera;
-    [SerializeField] private Transform holdPoint;
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private InputActionReference interactAction;
+    [SerializeField] private PlayerInventory inventory;
+    [SerializeField] private InputActionReference[] selectSlotActions;
 
     [SerializeField] private InputActionReference dropAction;
     [SerializeField] private InputActionReference throwAction;
@@ -21,13 +22,16 @@ public class PlayerInteractor : MonoBehaviour
     [Header("Item Physics")]
     [SerializeField] private float throwSpeed = 7f;
 
-    public CarryableItem HeldItem { get; private set; }
+    public PlayerInventory Inventory => inventory;
+    public CarryableItem HeldItem => inventory != null ? inventory.ActiveItem : null;
+    public bool HasFreeInventorySlot => inventory != null && inventory.HasFreeSlot;
 
     private void OnEnable()
     {
         interactAction?.action.Enable();
         dropAction?.action.Enable();
         throwAction?.action.Enable();
+        SetSelectionInputEnables(true);
     }
 
     private void OnDisable()
@@ -35,9 +39,24 @@ public class PlayerInteractor : MonoBehaviour
         interactAction?.action.Disable();
         dropAction?.action.Disable();
         throwAction?.action.Disable();
+        SetSelectionInputEnables(false);
 
         if (promptText != null)
             promptText.text = "";
+    }
+
+    private void HandleInventorySelection()
+    {
+        if(inventory == null || selectSlotActions == null)
+            return;
+        for (int i = 0; i < selectSlotActions.Length; i++)
+        {
+            if (selectSlotActions[i]?.action?.WasPressedThisFrame() == true)
+            {
+                inventory.SelectSlot(i);
+                return;
+            }
+        }
     }
 
     void Update()
@@ -49,6 +68,8 @@ public class PlayerInteractor : MonoBehaviour
         
         if (playerCamera == null)
             return;
+        
+        HandleInventorySelection();
         
         if (HeldItem != null)
         {
@@ -184,20 +205,17 @@ public class PlayerInteractor : MonoBehaviour
         }
 
         HeldItem.Release(position, rotation, velocity);
-        HeldItem = null;
+        inventory.TakeSelectedItem();
 
         return true;
     }
 
     public bool TryPickUp(CarryableItem item)
     {
-        if (HeldItem != null || item == null)
+        if (inventory == null)
             return false;
-        
-        HeldItem = item;
-        item.PickUp(holdPoint);
 
-        return true;
+        return inventory.TryAdd(item);
     }
 
     public bool TryPlace(Transform placementPoint)
@@ -206,21 +224,37 @@ public class PlayerInteractor : MonoBehaviour
             return false;
 
         HeldItem.Place(placementPoint);
-        HeldItem = null;
+        inventory.TakeSelectedItem();
 
         return true;
     }
 
     public bool TryConsumeHeldItem(ItemDefinition expectedItem)
     {
-        if (HeldItem == null || expectedItem == null)
+        if (HeldItem == null || expectedItem == null || HeldItem.Definition != expectedItem)
             return false;
-        if (HeldItem.Definition != expectedItem)
-            return false;
-        CarryableItem consumedItem = HeldItem;
-        HeldItem = null;
-        
+
+        CarryableItem consumedItem = inventory.TakeSelectedItem();
+
         Destroy(consumedItem.gameObject);
         return true;
+    }
+
+    private void SetSelectionInputEnables(bool enabled)
+    {
+        if (selectSlotActions == null)
+            return;
+        foreach (InputActionReference reference in selectSlotActions)
+        {
+            if(reference == null || reference.action == null)
+                continue;
+            
+            if(enabled)
+                reference.action.Enable();
+            else
+            {
+                reference.action.Disable();
+            }
+        }
     }
 }

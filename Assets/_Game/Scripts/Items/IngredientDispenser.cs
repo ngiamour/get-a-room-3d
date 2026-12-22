@@ -8,15 +8,15 @@ public class IngredientDispenser : MonoBehaviour, IInteractible
     {
         if (item == null)
             return "";
-        if (player.HeldItem != null)
-            return "Your hands are full";
+        if (!player.HasFreeInventorySlot)
+            return "Inventory full";
 
         return "Take " + item.DisplayName;
     }
 
     public void Interact(PlayerInteractor player)
     {
-        if (player.HeldItem != null)
+        if (!player.HasFreeInventorySlot)
             return;
         if(item == null || item.WorldPrefab == null)
             return;

@@ -34,14 +34,14 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
         if (state == BatchState.Burnt)
         {
-            return player.HeldItem != null ? "Your hands are full" : "Discard burnt batch";
+            return "Discard burnt batch";
         }
 
         if (state == BatchState.Ready)
         {
-            if (player.HeldItem != null)
+            if (!player.HasFreeInventorySlot)
             {
-                return "Your hands are full";
+                return "Inventory full";
             }
 
             string warning = CanOvercook ? $" (burns in {Mathf.CeilToInt(collectionRemaining)}s)" : "";
@@ -56,8 +56,6 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
             int seconds = Mathf.CeilToInt(preparationRemaining);
             if (recipe.Mode == RecipeDefinition.PreparationMode.HandsOn)
             {
-                if (player.HeldItem != null)
-                    return "Your hands are full";
                 return $"Hold to prepare ({seconds}s)";
             }
 
@@ -85,9 +83,7 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
         if (state == BatchState.Burnt)
         {
-            if (player.HeldItem == null)
-                ResetBatch();
-
+            ResetBatch();
             return;
         }
 
@@ -192,7 +188,7 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     public void HoldInteract(PlayerInteractor player, float deltaTime)
     {
-        if(recipe == null || player.HeldItem != null || state!= BatchState.Preparing)
+        if(recipe == null || state!= BatchState.Preparing)
             return;
         
         if(recipe.Mode != RecipeDefinition.PreparationMode.HandsOn)
@@ -216,7 +212,7 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     private void TryCollectResult(PlayerInteractor player)
     {
-        if(player.HeldItem != null)
+        if(!player.HasFreeInventorySlot)
             return;
 
         CarryableItem result = Instantiate(

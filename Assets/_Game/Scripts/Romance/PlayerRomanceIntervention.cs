@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,18 +8,12 @@ public class PlayerRomanceIntervention : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private RomanceManager romanceManager;
     [SerializeField] private InputActionReference interveneAction;
+    [SerializeField] private PlayerInteractor player;
+    [SerializeField] private TMP_Text interventionPrompt;
 
     [Header("Settings")]
-    [SerializeField] private float interventionDistance = 3f;
     [SerializeField] private LayerMask interactionMask = ~0;
-
-    [SerializeField, Range(0, 100)]
-    private int incorrectInterventionPenalty = 20;
-
-    [SerializeField, Min(0f)]
-    private float cooldown = 1f;
-
-    private float nextInterventionTime;
+    
 
     private void OnEnable()
     {
@@ -28,59 +23,96 @@ public class PlayerRomanceIntervention : MonoBehaviour
     private void OnDisable()
     {
         interveneAction?.action.Disable();
+        if (interventionPrompt != null)
+            interventionPrompt.text = "";
     }
 
     private void Update()
     {
+        if (interventionPrompt != null)
+            interventionPrompt.text = "";
+
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
 
         if (playerCamera == null ||
             romanceManager == null ||
-            interveneAction == null)
+            interveneAction == null ||
+            player == null)
             return;
 
-        if (Time.time < nextInterventionTime)
+        CarryableItem heldItem = player.HeldItem;
+
+        if (heldItem == null)
             return;
 
-        if (!interveneAction.action.WasPressedThisFrame())
+        InterventionTool tool =
+            heldItem.GetComponent<InterventionTool>();
+
+        if (tool == null)
             return;
 
-        Ray ray = new Ray(
-            playerCamera.transform.position,
-            playerCamera.transform.forward
-        );
+        CustomerAgent customer =
+            GetTarget(tool.UseDistance);
+
+        if (interveneAction.action.WasPressedThisFrame() &&
+            tool.TryUse())
+        {
+            if (customer != null)
+            {
+                if (romanceManager.TryInterrupt(customer))
+                {
+                    Debug.Log("Correct romantic intervention");
+                }
+                else
+                {
+                    customer.Order.ApplySatisfactionPenalty(
+                        tool.IncorrectInterventionPenalty
+                    );
+
+                    Debug.Log("Incorrect intervention");
+                }
+            }
+        }
+
+        if (interventionPrompt == null)
+            return;
+
+        if (tool.CooldownRemaining > 0f)
+        {
+            interventionPrompt.text =
+                $"Cooldown: {tool.CooldownRemaining:0.0}s";
+        }
+        else if (customer != null)
+        {
+            string binding =
+                interveneAction.action.GetBindingDisplayString();
+
+            interventionPrompt.text =
+                $"[{binding}] Use {heldItem.ItemName}";
+        }
+    }
+
+    private CustomerAgent GetTarget(float distance)
+    {
+        Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
 
         if (!Physics.Raycast(
                 ray,
                 out RaycastHit hit,
-                interventionDistance,
+                distance,
                 interactionMask,
                 QueryTriggerInteraction.Ignore))
-            return;
-
-        CustomerAgent customer =
-            hit.collider.GetComponentInParent<CustomerAgent>();
-
-        if (customer == null || !customer.IsSeated)
-            return;
-
-        if (customer.Order == null || customer.Order.IsFinished)
-            return;
-
-        nextInterventionTime = Time.time + cooldown;
-
-        if (romanceManager.TryInterrupt(customer))
         {
-            Debug.Log("Correct romantic intervention");
+            return null;
         }
-        else
-        {
-            customer.Order.ApplySatisfactionPenalty(
-                incorrectInterventionPenalty
-            );
 
-            Debug.Log("Incorrect intervention");
+        CustomerAgent customer = hit.collider.GetComponentInParent<CustomerAgent>();
+        if (customer == null || customer.Order == null || customer.Order.IsFinished)
+        {
+            return null;
         }
+
+        return customer;
     }
 }

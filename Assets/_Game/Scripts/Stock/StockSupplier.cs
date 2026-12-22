@@ -103,6 +103,7 @@ public class StockSupplier : MonoBehaviour, IInteractible
                 }
 
                 Instantiate(entry.item.WorldPrefab, pos, rot);
+                Physics.SyncTransforms();
             }
         }
     }
@@ -123,6 +124,20 @@ public class StockSupplier : MonoBehaviour, IInteractible
             counts.TryAdd(item.Definition, 0);
 
             counts[item.Definition]++;
+        }
+
+        PlayerInventory[] inventories = FindObjectsByType<PlayerInventory>();
+        foreach (PlayerInventory inventory in inventories)
+        {
+            for (int i = 0; i < inventory.Capacity; i++)
+            {
+                CarryableItem item = inventory.GetItem(i);
+                if(item == null || item.Definition == null || item.gameObject.activeInHierarchy)
+                    continue;
+
+                counts.TryAdd(item.Definition, 0);
+                counts[item.Definition]++;
+            }
         }
         return counts;
     }

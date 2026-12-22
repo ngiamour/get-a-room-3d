@@ -16,5 +16,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ff26c49bad1446548b5b595d808c137c, type: 2}
   result: {fileID: 11400000, guid: 875ae31552eb1544dbb09d51f2e2fe0e, type: 2}
   preparationTime: 8
+  restartOnInterruptedHold: 0
   preparationMode: 0
   overcookAfterSeconds: 12

@@ -47,23 +47,18 @@ public class DailyStockReset : MonoBehaviour
                 definitions.Add(item);
         }
 
-        CarryableItem heldItem = player.HeldItem;
-
-        if (heldItem != null &&
-            definitions.Contains(heldItem.Definition))
-        {
-            player.TryConsumeHeldItem(heldItem.Definition);
-        }
+        player.Inventory.RemoveMatchingItems(definitions);
 
         CarryableItem[] items =
             FindObjectsByType<CarryableItem>();
 
         foreach (CarryableItem item in items)
         {
-            if (item == heldItem)
+            if (item.gameObject.scene != gameObject.scene)
                 continue;
 
-            if (item.gameObject.scene != gameObject.scene)
+            if (item.GetComponentInParent<PlayerInventory>()
+                != null)
                 continue;
 
             if (definitions.Contains(item.Definition))

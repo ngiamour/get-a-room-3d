@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 301206cc5633f274184db1fd00b1a1fa, type: 3}
   m_Name: ToastedBread
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
-  displayName: ToastedBread
+  displayName: Toasted Bread
   icon: {fileID: 0}
   worldPrefab: {fileID: 1206715899351541402, guid: 602eea34eb7f0d843aa22656637c110d, type: 3}
