@@ -14,6 +14,7 @@ public class CustomizationController :
     [SerializeField] private FurniturePlacement placement;
     [SerializeField] private InputActionReference rotateFurnitureAction;
     [SerializeField] private InputActionReference cancelFurnitureAction;
+    [SerializeField] private InputActionReference storeFurnitureAction;
 
     [SerializeField] private GameObject gameplayHUD;
     [SerializeField] private GameObject customizationUI;
@@ -68,6 +69,7 @@ public class CustomizationController :
     {
         rotateFurnitureAction?.action.Enable();
         cancelFurnitureAction?.action.Enable();
+        storeFurnitureAction?.action.Enable();
         
         if (IsCustomizing)
             return;
@@ -127,6 +129,17 @@ public class CustomizationController :
             return;
         }
         
+        if (placement.IsMoving &&
+            storeFurnitureAction?.action?.WasPressedThisFrame() == true)
+        {
+            if (placement.TryStoreMovingFurniture())
+                SetSelection(null);
+
+            selectionText.text = placement.Status;
+
+            return;
+        }
+        
         bool overUI = EventSystem.current != null &&
                       EventSystem.current.IsPointerOverGameObject();
 
@@ -151,8 +164,16 @@ public class CustomizationController :
 
             placement.UpdatePreview(ray);
 
-            if (clicked && placement.TryCommit())
-                SetSelection(null);
+            if (clicked)
+            {
+                bool fromInventory = placement.IsPlacingFromInventory;
+
+                if (placement.TryCommit() ||
+                    (fromInventory && !placement.IsMoving))
+                {
+                    SetSelection(null);
+                }
+            }
 
             selectionText.text = placement.Status;
 
@@ -208,6 +229,7 @@ public class CustomizationController :
         
         placement.CancelMove();
         cancelFurnitureAction?.action.Disable();
+        storeFurnitureAction?.action.Disable();
         
         SetSelection(null);
 
@@ -255,15 +277,50 @@ public class CustomizationController :
 
     public void CancelFurnitureMove()
     {
+        bool fromInventory = placement.IsPlacingFromInventory;
+
         placement.CancelMove();
 
-        if (SelectedFurniture != null)
+        if (fromInventory)
+            SetSelection(null);
+        else if (SelectedFurniture != null)
             selectionText.text = SelectedFurniture.DisplayName;
+    }
+    
+    public void BeginPlaceFromInventory(
+        FurnitureDefinition definition)
+    {
+        if (!IsCustomizing || placement.IsMoving)
+            return;
+
+        if (placement.BeginPlaceFromInventory(definition))
+        {
+            SetSelection(placement.MovingFurniture);
+            selectionText.text = placement.Status;
+        }
     }
 
     private void OnDisable()
     {
         if (IsCustomizing)
             ExitCustomization();
+    }
+    
+    private void OnApplicationQuit()
+    {
+        if (!IsCustomizing)
+            return;
+
+        IsCustomizing = false;
+
+        selectFurnitureAction?.action.Disable();
+        pointerPositionAction?.action.Disable();
+        rotateFurnitureAction?.action.Disable();
+        cancelFurnitureAction?.action.Disable();
+        storeFurnitureAction?.action.Disable();
+
+        Time.timeScale = previousTimeScale;
+        Cursor.lockState = previousCursorLock;
+        Cursor.visible = previousCursorVisible;
     }
 }

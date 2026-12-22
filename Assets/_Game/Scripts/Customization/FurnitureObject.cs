@@ -13,6 +13,9 @@ public class FurnitureObject : MonoBehaviour
         new Vector3(0f, 0.6f, 0f);
     
     [SerializeField] private Vector3 placementSize = new Vector3(3f, 1.2f, 2f);
+
+    [SerializeField] private FurnitureDefinition definition;
+    public FurnitureDefinition Definition => definition;
     public Vector3 PlacementCenter =>
         transform.TransformPoint(placementCenter);
 
@@ -23,9 +26,9 @@ public class FurnitureObject : MonoBehaviour
     ));
 
     public string DisplayName =>
-        string.IsNullOrWhiteSpace(displayName)
-            ? gameObject.name
-            : displayName;
+        definition != null
+            ? definition.DisplayName
+            : gameObject.name;
 
     private readonly Dictionary<Renderer, MaterialPropertyBlock>
         originalBlocks =

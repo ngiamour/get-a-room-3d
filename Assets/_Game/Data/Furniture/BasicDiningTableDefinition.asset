@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6ba5a6f57d984144b0dc724e2af8c73, type: 3}
   m_Name: BasicDiningTableDefinition
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureDefinition
-  id: 
-  displayName: 
-  prefab: {fileID: 0}
+  id: basic_dining_table
+  displayName: Basic Dining Table
+  prefab: {fileID: 2056569294779584540, guid: d4ccd5a4cf03b404a84969cd7311b17c, type: 3}
   floorOffset: 0

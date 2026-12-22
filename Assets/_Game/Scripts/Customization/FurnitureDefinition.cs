@@ -1,16 +1,15 @@
 using UnityEngine;
 
-public class FurnitureDefinition : MonoBehaviour
+[CreateAssetMenu(menuName = "Restaurant/Furniture Definition")]
+public class FurnitureDefinition : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private string id;
+    [SerializeField] private string displayName;
+    [SerializeField] private FurnitureObject prefab;
+    [SerializeField] private float floorOffset;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public string Id => id;
+    public string DisplayName => displayName;
+    public FurnitureObject Prefab => prefab;
+    public float FloorOffset => floorOffset;
 }

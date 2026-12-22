@@ -8,6 +8,11 @@ public class FurniturePlacement : MonoBehaviour
     [SerializeField] private RestaurantDayController day;
     [SerializeField] private CustomerSpawning customerSpawning;
     [SerializeField] private NavMeshSurface navMeshSurface;
+    [SerializeField] private FurnitureInventory furnitureInventory;
+
+    private FurnitureDefinition reservedDefinition;
+    public FurnitureObject MovingFurniture => movingFurniture;
+    public bool IsPlacingFromInventory => reservedDefinition != null;
 
     [Header("Build Area")]
     [SerializeField] private Transform buildAreaCenter;
@@ -190,6 +195,77 @@ public class FurniturePlacement : MonoBehaviour
         return true;
     }
 
+    public bool BeginPlaceFromInventory(FurnitureDefinition definition)
+    {
+        if (IsMoving)
+            return false;
+
+        if (definition == null || definition.Prefab == null)
+        {
+            Status = "Invalid furniture definition";
+            return false;
+        }
+
+        if (!furnitureInventory.TryTake(definition))
+        {
+            Status = "No furniture available";
+            return false;
+        }
+
+        reservedDefinition = definition;
+        Vector3 pos = buildAreaCenter.position + Vector3.up * definition.FloorOffset;
+
+        movingFurniture = Instantiate(definition.Prefab,
+            pos,
+            Quaternion.identity);
+
+        originalPosition = pos;
+        originalRotation = Quaternion.identity;
+
+        Status = "Place furniture";
+
+        return true;
+    }
+
+    public bool TryStoreMovingFurniture()
+    {
+        if (!IsMoving)
+            return false;
+
+        if (IsPlacingFromInventory)
+        {
+            Status = "Right-click to cancel placement";
+            return false;
+        }
+
+        FurnitureDefinition definition = movingFurniture.Definition;
+
+        if (definition == null || definition.Prefab == null)
+        {
+            Status = "Furniture definition missing";
+            return false;
+        }
+
+        FurnitureObject furniture = movingFurniture;
+        movingFurniture = null;
+        
+        furniture.SetSelected(false);
+        furniture.gameObject.SetActive(false);
+        
+        Destroy(furniture.gameObject);
+        
+        furnitureInventory.Add(definition);
+        
+        Physics.SyncTransforms();
+        navMeshSurface.BuildNavMesh();
+        
+        day.RequestLayoutValidation();
+
+        Status = "Furniture returned to inventory";
+
+        return true;
+    }
+
     public bool TryCommit()
     {
         if (!IsMoving)
@@ -207,13 +283,10 @@ public class FurniturePlacement : MonoBehaviour
 
         if (!customerSpawning.ValidateLayout(out reason))
         {
-            RestoreOriginalPosition();
+            CancelMove();
 
             Physics.SyncTransforms();
             navMeshSurface.BuildNavMesh();
-
-            movingFurniture.SetSelected(true);
-            movingFurniture = null;
 
             day.RequestLayoutValidation();
 
@@ -223,6 +296,8 @@ public class FurniturePlacement : MonoBehaviour
 
         movingFurniture.SetSelected(true);
         movingFurniture = null;
+
+        reservedDefinition = null;
 
         day.RequestLayoutValidation();
 
@@ -236,13 +311,29 @@ public class FurniturePlacement : MonoBehaviour
         if (!IsMoving)
             return;
 
-        RestoreOriginalPosition();
+        if (IsPlacingFromInventory)
+        {
+            FurnitureDefinition definition = reservedDefinition;
+            movingFurniture.SetSelected(false);
+            movingFurniture.gameObject.SetActive(false);
+            
+            Destroy(movingFurniture.gameObject);
 
+            movingFurniture = null;
+            reservedDefinition = null;
+            
+            furnitureInventory.Add(definition);
+        }
+        else
+        {
+            RestoreOriginalPosition();
+            
+            movingFurniture.SetSelected(true);
+            movingFurniture = null;
+        }
+        
         Physics.SyncTransforms();
-
-        movingFurniture.SetSelected(true);
-        movingFurniture = null;
-
+        day.RequestLayoutValidation();
         Status = "Move cancelled";
     }
 

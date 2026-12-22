@@ -221,6 +221,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "StoreFurniture",
+                    "type": "Button",
+                    "id": "a48aa681-bddc-4185-9c9c-f45c9e4df5c1",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -265,6 +275,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "CancelFurniture",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6b199bd6-c31c-4b6d-abbe-95d3b8a19a7a",
+                    "path": "<Keyboard>/delete",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "StoreFurniture",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
