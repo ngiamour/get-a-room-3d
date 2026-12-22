@@ -1,33 +1,67 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RecipeStation : MonoBehaviour, IInteractible
+public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 {
     [SerializeField] private RecipeDefinition recipe;
 
     private readonly List<ItemDefinition> addedIngredients = new List<ItemDefinition>();
 
-    private bool isPreparing;
-    private float preparationEndTime;
+    private enum BatchState
+    {
+        Loading,
+        Preparing,
+        Ready,
+        Burnt
+    }
 
-    private bool IsReady => isPreparing && Time.time >= preparationEndTime;
+    private int lastHoldFrame = -1;
+
+    private BatchState state = BatchState.Loading;
+    private float preparationRemaining;
+    private float collectionRemaining;
+
+    private bool CanOvercook =>
+        recipe != null &&
+        recipe.Mode == RecipeDefinition.PreparationMode.Automatic &&
+        recipe.OvercookAfterSeconds > 0f;
 
     public string GetPrompt(PlayerInteractor player)
     {
         if (recipe == null || !recipe.IsValid)
             return "No valid recipe";
 
-        if (IsReady)
+        if (state == BatchState.Burnt)
         {
-            if (player.HeldItem != null)
-                return "Your hands are full";
-            return "Collect " + recipe.Result.DisplayName;
+            return player.HeldItem != null ? "Your hands are full" : "Discard burnt batch";
         }
 
-        if (isPreparing)
+        if (state == BatchState.Ready)
         {
-            float remainingTime = Mathf.Max(0f, preparationEndTime - Time.time);
-            return "Preparing..." + Mathf.CeilToInt(remainingTime) + "s";
+            if (player.HeldItem != null)
+            {
+                return "Your hands are full";
+            }
+
+            string warning = CanOvercook ? $" (burns in {Mathf.CeilToInt(collectionRemaining)}s)" : "";
+
+            return "Collect " +
+                   recipe.Result.DisplayName +
+                   warning;
+        }
+
+        if (state == BatchState.Preparing)
+        {
+            int seconds = Mathf.CeilToInt(preparationRemaining);
+            if (recipe.Mode == RecipeDefinition.PreparationMode.HandsOn)
+            {
+                if (player.HeldItem != null)
+                    return "Your hands are full";
+                return $"Hold to prepare ({seconds}s)";
+            }
+
+            return $"Preparing... {seconds}s";
         }
 
         if (player.HeldItem != null)
@@ -35,10 +69,10 @@ public class RecipeStation : MonoBehaviour, IInteractible
             ItemDefinition heldDefinition = player.HeldItem.Definition;
             if (CanAcceptIngredient(heldDefinition))
                 return "Add " + heldDefinition.DisplayName;
-            
+
             return "Wrong or unnecessary ingredient";
         }
-
+        
         return recipe.Result.DisplayName + " (" +
                addedIngredients.Count + "/" +
                recipe.Ingredients.Length + ") ingredients";
@@ -46,26 +80,42 @@ public class RecipeStation : MonoBehaviour, IInteractible
 
     public void Interact(PlayerInteractor player)
     {
-        if(recipe == null || !recipe.IsValid)
+        if (recipe == null || !recipe.IsValid)
             return;
-        if (IsReady)
+
+        if (state == BatchState.Burnt)
+        {
+            if (player.HeldItem == null)
+                ResetBatch();
+
+            return;
+        }
+
+        if (state == BatchState.Ready)
         {
             TryCollectResult(player);
             return;
         }
-        if(isPreparing)
-            return;
-        if(player.HeldItem == null)
+
+        if (state == BatchState.Preparing)
             return;
 
-        ItemDefinition ingedient = player.HeldItem.Definition;
-        if(!CanAcceptIngredient(ingedient))
+        if (player.HeldItem == null)
             return;
-        if(!player.TryConsumeHeldItem(ingedient))
+
+        ItemDefinition ingredient =
+            player.HeldItem.Definition;
+
+        if (!CanAcceptIngredient(ingredient))
             return;
-        
-        addedIngredients.Add(ingedient);
-        if (addedIngredients.Count == recipe.Ingredients.Length)
+
+        if (!player.TryConsumeHeldItem(ingredient))
+            return;
+
+        addedIngredients.Add(ingredient);
+
+        if (addedIngredients.Count ==
+            recipe.Ingredients.Length)
         {
             StartPreparation();
         }
@@ -95,8 +145,73 @@ public class RecipeStation : MonoBehaviour, IInteractible
 
     private void StartPreparation()
     {
-        isPreparing = true;
-        preparationEndTime = Time.time + recipe.PreperationTime;
+        state = BatchState.Preparing;
+        preparationRemaining = Mathf.Max(0f, recipe.PreperationTime);
+
+        AdvancePreparation(0f);
+    }
+
+    private void AdvancePreparation(float deltaTime)
+    {
+        if(state != BatchState.Preparing)
+            return;
+        preparationRemaining = Mathf.Max(0f, preparationRemaining - deltaTime);
+
+        if (preparationRemaining <= 0f)
+        {
+            state = BatchState.Ready;
+            collectionRemaining = recipe.OvercookAfterSeconds;
+        }
+    }
+
+    private void Update()
+    {
+        if(recipe == null)
+            return;
+
+        if (state == BatchState.Preparing && recipe.Mode == RecipeDefinition.PreparationMode.Automatic)
+        {
+            AdvancePreparation(Time.deltaTime);
+        }
+        else if (state == BatchState.Ready && CanOvercook)
+        {
+            collectionRemaining = Mathf.Max(0f, collectionRemaining - Time.deltaTime);
+
+            if (collectionRemaining <= 0f)
+                state = BatchState.Burnt;
+        }
+    }
+
+    public void ResetBatch()
+    {
+        addedIngredients.Clear();
+        state = BatchState.Loading;
+        preparationRemaining = 0f;
+        collectionRemaining = 0f;
+    }
+
+    public void HoldInteract(PlayerInteractor player, float deltaTime)
+    {
+        if(recipe == null || player.HeldItem != null || state!= BatchState.Preparing)
+            return;
+        
+        if(recipe.Mode != RecipeDefinition.PreparationMode.HandsOn)
+            return;
+
+        lastHoldFrame = Time.frameCount;
+        AdvancePreparation(deltaTime);
+    }
+
+    private void LateUpdate()
+    {
+        if(recipe == null || state != BatchState.Preparing || recipe.Mode != RecipeDefinition.PreparationMode.HandsOn || !recipe.RestartOnInterruptedHold || Time.timeScale <= 0f)
+            return;
+
+        if (lastHoldFrame != Time.frameCount)
+        {
+            preparationRemaining = recipe.PreperationTime;
+        }
+
     }
 
     private void TryCollectResult(PlayerInteractor player)
@@ -114,9 +229,6 @@ public class RecipeStation : MonoBehaviour, IInteractible
             Destroy(result.gameObject);
             return;
         }
-        
-        addedIngredients.Clear();
-        isPreparing = false;
-        preparationEndTime = 0f;
+        ResetBatch();
     }
 }

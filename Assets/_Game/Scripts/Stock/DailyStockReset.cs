@@ -24,6 +24,14 @@ public class DailyStockReset : MonoBehaviour
 
     public IEnumerator ResetForDay()
     {
+        //unfinished, burnt and ready batches are all cleared when starting another day
+        RecipeStation[] stations = FindObjectsByType<RecipeStation>();
+        foreach (RecipeStation station in stations)
+        {
+            if(station.gameObject.scene == gameObject.scene)
+                station.ResetBatch();
+        }
+        
         HashSet<ItemDefinition> definitions =
             new HashSet<ItemDefinition>();
 

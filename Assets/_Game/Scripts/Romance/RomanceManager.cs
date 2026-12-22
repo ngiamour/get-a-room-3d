@@ -7,16 +7,27 @@ public class RomanceManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)]
     private float compatiblePairChance = 0.65f;
 
-    [Header("Tension")]
-    [SerializeField, Min(0f)]
-    private float minGrowthPerSecond = 1.5f;
-
-    [SerializeField, Min(0f)]
-    private float maxGrowthPerSecond = 4.5f;
-
     [Header("Detection")]
     [SerializeField, Min(0.1f)]
     private float scanInterval = 0.5f;
+
+    [Header("Incident Settings")]
+    [SerializeField, Range(0f, 1f)]
+    private float initialIncidentChance = 0.35f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float incidentChance = 0.28f;
+
+    [SerializeField, Min(0.1f)]
+    private float minIncidentCheckInterval = 4f;
+
+    [SerializeField, Min(0.1f)]
+    private float maxIncidentCheckInterval = 7f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float oneEatingMultiplier = 0.35f;
+
+    [SerializeField] private RomanceIncidentRule[] incidentRules;
 
     private float nextScanTime;
 
@@ -32,33 +43,16 @@ public class RomanceManager : MonoBehaviour
     public IReadOnlyCollection<RomancePair> ActivePairs =>
         pairs.Values;
 
-    [Header("Calm Period")]
-    [SerializeField, Min(0f)]
-    private float minCalmTime = 5f;
-
-    [SerializeField, Min(0f)]
-    private float maxCalmTime = 12f;
-
-    [Header("Incident Settings")]
-
-    [SerializeField, Min(0.1f)]
-    private float incidentCheckInterval = 5f;
-
-    [SerializeField, Range(0f, 1f)]
-    private float baseIncidentChance = 0.04f;
-
-    [SerializeField, Range(0f, 1f)]
-    private float maxIncidentChance = 0.22f;
-
-    private float nextIncidentCheckTime;
-    
-    [SerializeField] private RomanceIncidentRule[] incidentRules;
-
     [Header("Incident Recovery")]
 
     [SerializeField, Min(0f)] private float minCooldown = 6f;
 
     [SerializeField, Min(0f)] private float maxCooldown = 12f;
+
+    [Header("Food Interruption")] [SerializeField, Min(0f)]
+    private float minFoodCooldown;
+
+    [SerializeField, Min(0f)] private float maxFoodCooldown = 8f;
 
     [Header("Violations")]
     [SerializeField]
@@ -75,17 +69,6 @@ public class RomanceManager : MonoBehaviour
 
             nextScanTime = Time.time + scanInterval;
         }
-
-        float minGrowth = Mathf.Min(
-            minGrowthPerSecond,
-            maxGrowthPerSecond
-        );
-
-        float maxGrowth = Mathf.Max(
-            minGrowthPerSecond,
-            maxGrowthPerSecond
-        );
-
         busyCustomers.Clear();
 
         foreach (RomancePair pair in pairs.Values)
@@ -93,44 +76,25 @@ public class RomanceManager : MonoBehaviour
             if (!pair.IsEligible)
                 continue;
 
-            if (pair.IsAnyoneEating)
+            pair.UpdateCoolDown(Time.deltaTime);
+            bool startedEating = pair.UpdateEatingState();
+
+            if (pair.Incident == null)
+                continue;
+
+            if (startedEating || pair.AreBothEating)
             {
-                if (pair.Incident != null)
-                {
-                    pair.EndIncident(SampleRange(minCooldown, maxCooldown));
-                }
+                pair.EndIncident(SampleRange(minFoodCooldown, maxFoodCooldown));
                 continue;
             }
 
-            if (pair.Incident != null)
-            {
-                int penalty = pair.Incident.Tick(
-                    Time.deltaTime
-                );
+            int penalty = pair.Incident.Tick(Time.deltaTime);
+            if (penalty > 0 && violationMeter != null)
+                violationMeter.AddViolation(penalty);
 
-                if (penalty > 0 && violationMeter != null)
-                {
-                    violationMeter.AddViolation(penalty);
-                }
-
-                busyCustomers.Add(pair.First);
-                busyCustomers.Add(pair.Second);
-
-                continue;
-            }
-
-            pair.UpdateTension(
-                Time.deltaTime,
-                minGrowth,
-                maxGrowth
-            );
+            busyCustomers.Add(pair.First);
+            busyCustomers.Add(pair.Second);
         }
-
-        if (Time.time < nextIncidentCheckTime)
-            return;
-
-        nextIncidentCheckTime =
-            Time.time + incidentCheckInterval;
 
         foreach (RomancePair pair in pairs.Values)
         {
@@ -139,19 +103,29 @@ public class RomanceManager : MonoBehaviour
                 busyCustomers.Contains(pair.Second))
                 continue;
 
-            float chance = Mathf.Lerp(
-                baseIncidentChance,
-                maxIncidentChance,
-                pair.Tension / 100f
-            );
+            if(Time.time < pair.NextIncidentCheckTime)
+                continue;
 
+            float chance = pair.HasRolledForIncident
+                ? incidentChance
+                : initialIncidentChance;
+            
+            pair.ScheduleNextRoll(
+                Time.time + SampleRange(
+                    minIncidentCheckInterval,
+                    maxIncidentCheckInterval
+                )
+            );
             chance *= Mathf.Lerp(
                 0.5f,
                 1f,
                 pair.Compatibility
             );
 
-            if (Random.value >= chance)
+            if (pair.IsAnyoneEating)
+                chance *= oneEatingMultiplier;
+
+            if (Random.value >= Mathf.Clamp01(chance))
                 continue;
 
             RomanceIncidentRule rule = ChooseRule();
@@ -285,8 +259,7 @@ public class RomanceManager : MonoBehaviour
             new RomancePair(
                 first,
                 second,
-                compatibility,
-                SampleRange(minCalmTime, maxCalmTime)));
+                compatibility));
     }
     
     public bool TryInterrupt(CustomerAgent customer)
@@ -297,7 +270,6 @@ public class RomanceManager : MonoBehaviour
         foreach (RomancePair pair in pairs.Values)
         {
             if (!pair.IsEligible ||
-                pair.IsAnyoneEating ||
                 pair.Incident == null)
                 continue;
 

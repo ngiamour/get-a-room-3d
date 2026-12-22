@@ -65,20 +65,26 @@ public class RomanceIndicators : MonoBehaviour
                 indicator.text = "Neutral";
                 indicator.color = Color.gray;
             }
-            else if (pair.IsAnyoneEating)
+            else if (pair.AreBothEating)
             {
-                indicator.text = $"Eating\nTension paused: {pair.Tension:0}%";
+                indicator.text = "Both eating\nRomance paused";
                 indicator.color = Color.green;
             }
-            
             else if (pair.CalmRemaining > 0f)
             {
-                indicator.text = $"Calm: {pair.CalmRemaining:0.0}s";
+                indicator.text =
+                    $"Cooldown: {pair.CalmRemaining:0.0}s";
+
                 indicator.color = Color.white;
+            }
+            else if (pair.IsAnyoneEating)
+            {
+                indicator.text = "Eating\nReduced romance chance";
+                indicator.color = Color.green;
             }
             else
             {
-                indicator.text = $"Tension: {pair.Tension:0}%";
+                indicator.text = "Compatible";
                 indicator.color = Color.white;
             }
         }

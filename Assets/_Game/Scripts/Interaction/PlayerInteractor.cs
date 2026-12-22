@@ -83,6 +83,10 @@ public class PlayerInteractor : MonoBehaviour
                 if (interactAction.action.WasPressedThisFrame())
                     target.Interact(this);
 
+                if (interactAction.action.IsPressed() && target is IHoldInteractible holdTarget)
+                {
+                    holdTarget.HoldInteract(this, Time.deltaTime);
+                }
                 return;
             }
         }

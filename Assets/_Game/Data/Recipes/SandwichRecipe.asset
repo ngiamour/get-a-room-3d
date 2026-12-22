@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: SandwichRecipe
   m_EditorClassIdentifier: Assembly-CSharp::RecipeDefinition
   ingredients:
-  - {fileID: 11400000, guid: ff26c49bad1446548b5b595d808c137c, type: 2}
+  - {fileID: 11400000, guid: 875ae31552eb1544dbb09d51f2e2fe0e, type: 2}
   - {fileID: 11400000, guid: a7f2b1ec5d82f9d4d802e169922ce82a, type: 2}
   result: {fileID: 11400000, guid: 20af5c1117eecea40b270a150e7f30c3, type: 2}
-  preparationTime: 2
+  preparationTime: 4
+  preparationMode: 1
+  overcookAfterSeconds: 0
