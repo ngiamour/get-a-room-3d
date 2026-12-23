@@ -22,6 +22,7 @@ public class CustomerSpawning : MonoBehaviour
 
     [SerializeField] private OrderRegistry orderRegistry;
     
+    public RestaurantMenu Menu => restaurantMenu;
     public bool AcceptingCustomers { get; private set; }
     public bool IsSpawningGroup { get; private set; }
 

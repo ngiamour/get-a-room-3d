@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class RestaurantDayController : MonoBehaviour, IInteractible
 {
     public enum DayPhase
     {
         Resetting,
+        Planning,
         Preparation,
         Open,
         Closing,
@@ -17,11 +20,21 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
     [SerializeField] private RestaurantEconomy economy;
     [SerializeField] private ViolationMeter violationMeter;
     [SerializeField] private DailyStockReset dailyStock;
+    [SerializeField] private KitchenAvailabilityValidator kitchenValidator;
 
     [Header("Settings")]
-    [SerializeField, Min(1f)]
-    private float dayDuration = 300f;
+    [SerializeField, Min(1f)] private float dayDuration = 300f;
+    [SerializeField, Min(1f)] private float preparationDuration = 40f;
 
+    public float PreparationRemaining { get; private set; }
+
+    public bool CanPrepareFood =>
+        Phase == DayPhase.Preparation ||
+        Phase == DayPhase.Open ||
+        Phase == DayPhase.Closing;
+
+    public event System.Action RestaurantOpened;
+    
     public DayPhase Phase { get; private set; }
         = DayPhase.Resetting;
 
@@ -45,12 +58,19 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
 
     private void OnEnable()
     {
+        activeControllers[gameObject.scene.handle] = this;
         violationMeter.LimitReached += OnViolationLimit;
         RestaurantTable.ActiveTablesChanged += RequestLayoutValidation;
     }
 
     private void OnDisable()
     {
+        if (activeControllers.TryGetValue(
+                gameObject.scene.handle, out var controller) &&
+            controller == this)
+        {
+            activeControllers.Remove(gameObject.scene.handle);
+        }
         violationMeter.LimitReached -= OnViolationLimit;
         RestaurantTable.ActiveTablesChanged -= RequestLayoutValidation;
     }
@@ -63,7 +83,19 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
     private void RefreshOpeningValidation()
     {
         layoutValidationPending = false;
-        CanOpenRestaurant = customerSpawning.ValidateLayout(out string reason);
+
+        dailyStock.RefreshSuppliers();
+
+        CanOpenRestaurant =
+            customerSpawning.ValidateLayout(out string reason);
+
+        if (CanOpenRestaurant)
+        {
+            CanOpenRestaurant = kitchenValidator.ValidateMenu(
+                customerSpawning.Menu,
+                out reason
+            );
+        }
 
         OpeningBlockReason = reason;
     }
@@ -73,11 +105,44 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
         yield return PrepareDay();
     }
 
+    private static readonly Dictionary<SceneHandle, RestaurantDayController>
+        activeControllers = new Dictionary<SceneHandle, RestaurantDayController>();
+
+    [RuntimeInitializeOnLoadMethod(
+        RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetControllers()
+    {
+        activeControllers.Clear();
+    }
+
+    public static bool AllowsKitchenOperation(Component component)
+    {
+        return activeControllers.TryGetValue(
+                   component.gameObject.scene.handle,
+                   out RestaurantDayController controller
+               ) &&
+               controller != null &&
+               controller.CanPrepareFood;
+    }
+    
     private void Update()
     {
-        if (Phase == DayPhase.Preparation && layoutValidationPending)
+        if (Phase == DayPhase.Planning && layoutValidationPending)
         {
             RefreshOpeningValidation();
+        }
+        
+        if (Phase == DayPhase.Preparation)
+        {
+            PreparationRemaining = Mathf.Max(
+                0f,
+                PreparationRemaining - Time.deltaTime
+            );
+
+            if (PreparationRemaining <= 0f)
+                OpenRestaurant();
+
+            return;
         }
         
         if (Phase == DayPhase.Open)
@@ -108,34 +173,65 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
 
         FailedDay = false;
         RemainingSeconds = dayDuration;
+        
+        PreparationRemaining = 0f;
 
         economy.ResetDailyStats();
         violationMeter.ResetMeter();
 
         yield return dailyStock.ResetForDay();
 
-        dailyStock.SetRestockAccess(true, false);
+        Phase = DayPhase.Planning;
+
+        RefreshOpeningValidation();
+    }
+    
+    private void BeginPreparation()
+    {
+        if (Phase != DayPhase.Planning)
+            return;
+
+        RefreshOpeningValidation();
+
+        if (!CanOpenRestaurant)
+            return;
+
+        PreparationRemaining = preparationDuration;
 
         Phase = DayPhase.Preparation;
-        RefreshOpeningValidation();
+
+        dailyStock.SetRestockAccess(true, false);
+        dailyStock.SpawnStartingStock();
     }
 
     private void OpenRestaurant()
     {
         if (Phase != DayPhase.Preparation)
             return;
-        
+
         RefreshOpeningValidation();
+
         if (!CanOpenRestaurant)
         {
-            Debug.LogWarning($"Cannot open restaurant: {OpeningBlockReason}");
+            Phase = DayPhase.Planning;
+
+            dailyStock.SetRestockAccess(false, false);
+
+            Debug.LogWarning(
+                $"Cannot open restaurant: {OpeningBlockReason}"
+            );
+
             return;
         }
+
+        RemainingSeconds = dayDuration;
 
         Phase = DayPhase.Open;
 
         dailyStock.SetRestockAccess(true, true);
         customerSpawning.SetAcceptingCustomers(true);
+
+        RestaurantOpened?.Invoke();
     }
 
     private void BeginClosing(bool failed)
@@ -161,10 +257,13 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
     {
         switch (Phase)
         {
-            case DayPhase.Preparation:
+            case DayPhase.Planning:
                 return CanOpenRestaurant
-                ? "Open restaurant"
-                : "Cannot open: " + OpeningBlockReason;
+                    ? "Start preparation"
+                    : "Cannot start: " + OpeningBlockReason;
+
+            case DayPhase.Preparation:
+                return $"Opening in {Mathf.CeilToInt(PreparationRemaining)}s";
 
             case DayPhase.Summary:
                 return "Start next day";
@@ -176,9 +275,9 @@ public class RestaurantDayController : MonoBehaviour, IInteractible
 
     public void Interact(PlayerInteractor player)
     {
-        if (Phase == DayPhase.Preparation)
+        if (Phase == DayPhase.Planning)
         {
-            OpenRestaurant();
+            BeginPreparation();
         }
         else if (Phase == DayPhase.Summary)
         {

@@ -16,7 +16,7 @@ public class StockSupplier : MonoBehaviour, IInteractible
     }
 
     [Header("References")]
-    [SerializeField] private RestaurantEconomy economy;
+    private RestaurantEconomy economy;
     [SerializeField] private BoxCollider deliverySurface;
 
     [Header("Stock Settings")]
@@ -28,8 +28,8 @@ public class StockSupplier : MonoBehaviour, IInteractible
 
     private float nextCheckTime;
 
-    private bool manualRestockAllowed = true;
-    private bool automaticRestockAllowed = true;
+    private bool manualRestockAllowed;
+    private bool automaticRestockAllowed;
 
     private void Start()
     {
@@ -140,6 +140,39 @@ public class StockSupplier : MonoBehaviour, IInteractible
             }
         }
         return counts;
+    }
+    
+    public void BindEconomy(RestaurantEconomy restaurantEconomy)
+    {
+        economy = restaurantEconomy;
+    }
+
+    public void CollectSupplyCapabilities(
+        HashSet<ItemDefinition> definitions)
+    {
+        if (!isActiveAndEnabled ||
+            economy == null ||
+            deliverySurface == null ||
+            !deliverySurface.enabled ||
+            !deliverySurface.gameObject.activeInHierarchy ||
+            stockEntries == null)
+        {
+            return;
+        }
+
+        foreach (StockEntry entry in stockEntries)
+        {
+            if (entry == null ||
+                entry.item == null ||
+                entry.item.WorldPrefab == null ||
+                entry.unitCost <= 0 ||
+                entry.targetStock <= 0)
+            {
+                continue;
+            }
+
+            definitions.Add(entry.item);
+        }
     }
 
     private void Restock(bool onlyLowStock)

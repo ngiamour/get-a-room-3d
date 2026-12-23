@@ -27,8 +27,14 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
         recipe.Mode == RecipeDefinition.PreparationMode.Automatic &&
         recipe.OvercookAfterSeconds > 0f;
 
+    public RecipeDefinition Recipe => recipe;
+    public bool HasActiveBatch => state != BatchState.Loading || addedIngredients.Count > 0;
+
     public string GetPrompt(PlayerInteractor player)
     {
+        if (!RestaurantDayController.AllowsKitchenOperation(this))
+            return "Kitchen closed";
+        
         if (recipe == null || !recipe.IsValid)
             return "No valid recipe";
 
@@ -78,6 +84,9 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     public void Interact(PlayerInteractor player)
     {
+        if (!RestaurantDayController.AllowsKitchenOperation(this))
+            return;
+        
         if (recipe == null || !recipe.IsValid)
             return;
 
@@ -162,6 +171,9 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     private void Update()
     {
+        if (!RestaurantDayController.AllowsKitchenOperation(this))
+            return;
+        
         if(recipe == null)
             return;
 
@@ -188,6 +200,9 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     public void HoldInteract(PlayerInteractor player, float deltaTime)
     {
+        if (!RestaurantDayController.AllowsKitchenOperation(this))
+            return;
+        
         if(recipe == null || state!= BatchState.Preparing)
             return;
         
@@ -200,6 +215,9 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     private void LateUpdate()
     {
+        if (!RestaurantDayController.AllowsKitchenOperation(this))
+            return;
+        
         if(recipe == null || state != BatchState.Preparing || recipe.Mode != RecipeDefinition.PreparationMode.HandsOn || !recipe.RestartOnInterruptedHold || Time.timeScale <= 0f)
             return;
 

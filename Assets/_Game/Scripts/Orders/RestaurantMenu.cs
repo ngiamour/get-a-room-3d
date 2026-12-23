@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 [CreateAssetMenu(
     fileName = "NewMenu",
@@ -52,6 +53,21 @@ public class RestaurantMenu : ScriptableObject
         }
 
         return result != null;
+    }
+    
+    public IEnumerable<ItemDefinition> OrderableItems
+    {
+        get
+        {
+            if (entries == null)
+                yield break;
+
+            foreach (MenuEntry entry in entries)
+            {
+                if (IsValid(entry))
+                    yield return entry.item;
+            }
+        }
     }
 
     private bool IsValid(MenuEntry entry)

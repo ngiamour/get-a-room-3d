@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Unity.AI.Navigation;
 
@@ -16,14 +17,18 @@ public class FurniturePlacement : MonoBehaviour
 
     [Header("Build Area")]
     [SerializeField] private Transform buildAreaCenter;
-    [SerializeField] private Vector2 buildAreaSize =
-        new Vector2(20f, 20f);
+    [SerializeField] private BuildZone[] buildZones;
+
+    private readonly List<Rect> uncoveredAreas = new List<Rect>();
+    private readonly List<Rect> remainingAreas = new List<Rect>();
 
     [Header("Placement")]
     [SerializeField, Min(0f)] private float gridSize = 0.5f;
     [SerializeField] private float rotationStep = 90f;
     [SerializeField] private LayerMask blockerMask = ~0;
     [SerializeField] private Collider[] floorColliders;
+    
+    private bool wasNavigationValid;
 
     private FurnitureObject movingFurniture;
     private Vector3 originalPosition;
@@ -45,6 +50,18 @@ public class FurniturePlacement : MonoBehaviour
         {
             Status = "Furniture is occupied";
             return false;
+        }
+
+        foreach (RecipeStation station in furniture.GetComponentsInChildren<RecipeStation>(true))
+        {
+            if (station.HasActiveBatch)
+            {
+                Status = "Clear cooking station before moving";
+                return false;
+            }
+        }
+        {
+            
         }
 
         Physics.SyncTransforms();
@@ -78,6 +95,9 @@ public class FurniturePlacement : MonoBehaviour
                 return false;
             }
         }
+        
+        wasNavigationValid =
+            customerSpawning.ValidateLayout(out _);
 
         movingFurniture = furniture;
 
@@ -154,19 +174,10 @@ public class FurniturePlacement : MonoBehaviour
 
         for (int x = -1; x <= 1; x += 2)
         {
-            for (int z = -1; z <= 1; z += 2)
+            if (!IsWithinBuildZones(center, half, rotation))
             {
-                Vector3 corner = center + rotation *
-                    new Vector3(half.x * x, 0f, half.z * z);
-
-                Vector3 offset = corner - buildAreaCenter.position;
-
-                if (Mathf.Abs(offset.x) > buildAreaSize.x * 0.5f ||
-                    Mathf.Abs(offset.z) > buildAreaSize.y * 0.5f)
-                {
-                    reason = "Outside build area";
-                    return false;
-                }
+                reason = "Outside build area";
+                return false;
             }
         }
 
@@ -211,6 +222,9 @@ public class FurniturePlacement : MonoBehaviour
             Status = "No furniture available";
             return false;
         }
+        
+        wasNavigationValid =
+            customerSpawning.ValidateLayout(out _);
 
         reservedDefinition = definition;
         Vector3 pos = buildAreaCenter.position + Vector3.up * definition.FloorOffset;
@@ -226,6 +240,106 @@ public class FurniturePlacement : MonoBehaviour
 
         return true;
     }
+    
+    private bool IsWithinBuildZones(
+    Vector3 center,
+    Vector3 half,
+    Quaternion rotation)
+{
+    Vector3 right = rotation * Vector3.right;
+    Vector3 forward = rotation * Vector3.forward;
+    Vector3 up = rotation * Vector3.up;
+
+    float extentX =
+        Mathf.Abs(right.x) * half.x +
+        Mathf.Abs(forward.x) * half.z +
+        Mathf.Abs(up.x) * half.y;
+
+    float extentZ =
+        Mathf.Abs(right.z) * half.x +
+        Mathf.Abs(forward.z) * half.z +
+        Mathf.Abs(up.z) * half.y;
+
+    uncoveredAreas.Clear();
+    remainingAreas.Clear();
+
+    uncoveredAreas.Add(Rect.MinMaxRect(
+        center.x - extentX,
+        center.z - extentZ,
+        center.x + extentX,
+        center.z + extentZ
+    ));
+
+    List<Rect> uncovered = uncoveredAreas;
+    List<Rect> remaining = remainingAreas;
+
+    foreach (BuildZone zone in buildZones)
+    {
+        if (zone == null || !zone.isActiveAndEnabled)
+            continue;
+
+        remaining.Clear();
+
+        foreach (Rect area in uncovered)
+            SubtractArea(area, zone.WorldRect, remaining);
+
+        List<Rect> swap = uncovered;
+        uncovered = remaining;
+        remaining = swap;
+
+        if (uncovered.Count == 0)
+            return true;
+    }
+
+    return false;
+}
+
+private void SubtractArea(
+    Rect area,
+    Rect zone,
+    List<Rect> remaining)
+{
+    float left = Mathf.Max(area.xMin, zone.xMin);
+    float right = Mathf.Min(area.xMax, zone.xMax);
+    float bottom = Mathf.Max(area.yMin, zone.yMin);
+    float top = Mathf.Min(area.yMax, zone.yMax);
+
+    if (left >= right || bottom >= top)
+    {
+        remaining.Add(area);
+        return;
+    }
+
+    AddRemainingRect(
+        area.xMin, area.yMin, left, area.yMax, remaining);
+
+    AddRemainingRect(
+        right, area.yMin, area.xMax, area.yMax, remaining);
+
+    AddRemainingRect(
+        left, area.yMin, right, bottom, remaining);
+
+    AddRemainingRect(
+        left, top, right, area.yMax, remaining);
+}
+
+private void AddRemainingRect(
+    float xMin,
+    float yMin,
+    float xMax,
+    float yMax,
+    List<Rect> remaining)
+{
+    const float tolerance = 0.0001f;
+
+    if (xMax - xMin > tolerance &&
+        yMax - yMin > tolerance)
+    {
+        remaining.Add(Rect.MinMaxRect(
+            xMin, yMin, xMax, yMax
+        ));
+    }
+}
 
     public bool TryStoreMovingFurniture()
     {
@@ -281,7 +395,8 @@ public class FurniturePlacement : MonoBehaviour
 
         navMeshSurface.BuildNavMesh();
 
-        if (!customerSpawning.ValidateLayout(out reason))
+        if (!customerSpawning.ValidateLayout(out reason) &&
+            wasNavigationValid)
         {
             CancelMove();
 
@@ -342,23 +457,6 @@ public class FurniturePlacement : MonoBehaviour
         movingFurniture.transform.SetPositionAndRotation(
             originalPosition,
             originalRotation
-        );
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (buildAreaCenter == null)
-            return;
-
-        Gizmos.color = Color.yellow;
-
-        Gizmos.DrawWireCube(
-            buildAreaCenter.position,
-            new Vector3(
-                buildAreaSize.x,
-                0.05f,
-                buildAreaSize.y
-            )
         );
     }
 }

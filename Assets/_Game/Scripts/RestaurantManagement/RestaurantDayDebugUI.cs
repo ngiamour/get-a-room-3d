@@ -26,8 +26,22 @@ public class RestaurantDayDebugUI : MonoBehaviour
                 display.text = header + "Preparing stock...";
                 break;
 
+            case RestaurantDayController.DayPhase.Planning:
+
+                display.text = header +
+                               "CLOSED - Planning\n" +
+                               (day.CanOpenRestaurant
+                                   ? "Ready for preparation"
+                                   : day.OpeningBlockReason);
+
+                break;
+
             case RestaurantDayController.DayPhase.Preparation:
-                display.text = header + "CLOSED - Preparation";
+
+                display.text = header +
+                               $"PREPARATION - {Mathf.CeilToInt(day.PreparationRemaining)}s\n" +
+                               "Restaurant opens automatically";
+
                 break;
 
             case RestaurantDayController.DayPhase.Open:

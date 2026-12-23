@@ -51,7 +51,7 @@ public class CustomizationController :
 
     public string GetPrompt(PlayerInteractor player)
     {
-        if (day.Phase == RestaurantDayController.DayPhase.Preparation)
+        if (day.Phase == RestaurantDayController.DayPhase.Planning)
             return "Customize restaurant";
 
         return "";
@@ -59,7 +59,7 @@ public class CustomizationController :
 
     public void Interact(PlayerInteractor player)
     {
-        if (day.Phase != RestaurantDayController.DayPhase.Preparation)
+        if (day.Phase != RestaurantDayController.DayPhase.Planning)
             return;
 
         EnterCustomization();
