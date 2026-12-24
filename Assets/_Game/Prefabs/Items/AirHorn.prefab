@@ -172,5 +172,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InterventionTool
   useDistance: 4.5
+  useMotion: {fileID: 11400000, guid: 72e6c97433b0a3841aeb06ab585e712b, type: 2}
   incorrectInterventionPenalty: 20
   cooldown: 2.5

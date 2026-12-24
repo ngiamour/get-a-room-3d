@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 public class PlayerRomanceIntervention : MonoBehaviour
 {
@@ -22,6 +23,19 @@ public class PlayerRomanceIntervention : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private LayerMask interactionMask = ~0;
+    
+    public enum InterventionOutcome
+    {
+        NoTarget,
+        CorrectIntervention,
+        IncorrectIntervention
+    }
+
+    public event Action<
+        InterventionTool,
+        CustomerAgent,
+        InterventionOutcome
+    > ToolUsed;
     
 
     private void OnEnable()
@@ -69,10 +83,16 @@ public class PlayerRomanceIntervention : MonoBehaviour
         if (interveneAction.action.WasPressedThisFrame() &&
             tool.TryUse())
         {
+            InterventionOutcome outcome =
+                InterventionOutcome.NoTarget;
+
             if (customer != null)
             {
                 if (romanceManager.TryInterrupt(customer))
                 {
+                    outcome =
+                        InterventionOutcome.CorrectIntervention;
+
                     Debug.Log("Correct romantic intervention");
                 }
                 else
@@ -81,9 +101,14 @@ public class PlayerRomanceIntervention : MonoBehaviour
                         tool.IncorrectInterventionPenalty
                     );
 
+                    outcome =
+                        InterventionOutcome.IncorrectIntervention;
+
                     Debug.Log("Incorrect intervention");
                 }
             }
+
+            ToolUsed?.Invoke(tool, customer, outcome);
         }
 
         if (customer != null)
