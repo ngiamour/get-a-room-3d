@@ -129,6 +129,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarryableItem
   itemName: Air Horn
   definition: {fileID: 11400000, guid: 622c39b7c39371547b59acbb8101be57, type: 2}
+  minimumImpactSpeed: 1.2
+  impactFeedbackCooldown: 0.15
+  logImpacts: 0
 --- !u!54 &8417400232186396847
 Rigidbody:
   m_ObjectHideFlags: 0

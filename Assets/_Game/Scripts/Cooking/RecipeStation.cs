@@ -8,13 +8,62 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     private readonly List<ItemDefinition> addedIngredients = new List<ItemDefinition>();
 
-    private enum BatchState
+    public enum BatchState
     {
         Loading,
         Preparing,
         Ready,
         Burnt
     }
+    
+    public BatchState CurrentState => state;
+
+    public int LoadedIngredientCount =>
+        addedIngredients.Count;
+
+    public int RequiredIngredientCount =>
+        recipe != null && recipe.Ingredients != null
+            ? recipe.Ingredients.Length
+            : 0;
+
+    public float LoadingProgress =>
+        RequiredIngredientCount > 0
+            ? Mathf.Clamp01(
+                (float)LoadedIngredientCount /
+                RequiredIngredientCount
+            )
+            : 0f;
+
+    public float PreparationProgress =>
+        recipe != null && recipe.PreperationTime > 0f
+            ? Mathf.Clamp01(
+                1f - preparationRemaining /
+                recipe.PreperationTime
+            )
+            : 1f;
+
+    public bool IsActivelyPreparing =>
+        state == BatchState.Preparing &&
+        recipe != null &&
+        (
+            recipe.Mode ==
+            RecipeDefinition.PreparationMode.Automatic ||
+            lastHoldFrame == Time.frameCount
+        );
+
+    public bool HasOvercookCountdown =>
+        state == BatchState.Ready && CanOvercook;
+
+    public float CollectionSecondsRemaining =>
+        collectionRemaining;
+
+    public float CollectionTimeFraction =>
+        CanOvercook
+            ? Mathf.Clamp01(
+                collectionRemaining /
+                recipe.OvercookAfterSeconds
+            )
+            : 1f;
 
     private int lastHoldFrame = -1;
 
@@ -192,6 +241,7 @@ public class RecipeStation : MonoBehaviour, IInteractible, IHoldInteractible
 
     public void ResetBatch()
     {
+        lastHoldFrame = -1;
         addedIngredients.Clear();
         state = BatchState.Loading;
         preparationRemaining = 0f;

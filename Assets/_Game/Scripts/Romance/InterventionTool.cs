@@ -13,7 +13,7 @@ public class InterventionTool : MonoBehaviour
     public float UseDistance => useDistance;
     public int IncorrectInterventionPenalty => incorrectInterventionPenalty;
 
-    public float CooldownRemaining => Mathf.Min(0f, nextUseTime - Time.time);
+    public float CooldownRemaining => Mathf.Max(0f, nextUseTime - Time.time);
 
     public bool TryUse()
     {

@@ -5,12 +5,31 @@ using TMPro;
 
 public class PlayerInteractor : MonoBehaviour
 {
+    public enum AimState
+    {
+        None,
+        Interactable,
+        PlacementValid,
+        PlacementBlocked
+    }
+
+    public AimState CurrentAimState { get; private set; }
+
+    public Component FocusedTarget { get; private set; }
+
+    public CarryableItem PlacementCandidateItem { get; private set; }
+
+    public Vector3 PlacementPosition { get; private set; }
+
+    public Quaternion PlacementRotation { get; private set; }
+    
     [Header("References")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private InputActionReference interactAction;
     [SerializeField] private PlayerInventory inventory;
     [SerializeField] private InputActionReference[] selectSlotActions;
+    [SerializeField] private FirstPersonController movementController;
 
     [SerializeField] private InputActionReference dropAction;
     [SerializeField] private InputActionReference throwAction;
@@ -21,10 +40,27 @@ public class PlayerInteractor : MonoBehaviour
 
     [Header("Item Physics")]
     [SerializeField] private float throwSpeed = 7f;
+    [SerializeField, Range(0f, 1f)]
+    private float throwMomentumInheritance = 0.25f;
+
+    [SerializeField, Range(0f, 1f)]
+    private float dropMomentumInheritance = 0.15f;
+
+    [SerializeField, Min(0f)]
+    private float throwSpinSpeed = 3f;
 
     public PlayerInventory Inventory => inventory;
     public CarryableItem HeldItem => inventory != null ? inventory.ActiveItem : null;
     public bool HasFreeInventorySlot => inventory != null && inventory.HasFreeSlot;
+    
+    public enum ReleaseKind
+    {
+        Placed,
+        Dropped,
+        Thrown
+    }
+
+    public event Action<CarryableItem, ReleaseKind> ItemReleased;
 
     private void OnEnable()
     {
@@ -58,9 +94,19 @@ public class PlayerInteractor : MonoBehaviour
             }
         }
     }
+    
+    private void ClearAimFeedback()
+    {
+        CurrentAimState = AimState.None;
+        FocusedTarget = null;
+        PlacementCandidateItem = null;
+        PlacementPosition = Vector3.zero;
+        PlacementRotation = Quaternion.identity;
+    }
 
     void Update()
     {
+        ClearAimFeedback();
         promptText.text = "";
         
         if(Cursor.lockState != CursorLockMode.Locked)
@@ -99,6 +145,9 @@ public class PlayerInteractor : MonoBehaviour
 
             if (!string.IsNullOrEmpty(prompt))
             {
+                CurrentAimState = AimState.Interactable;
+                FocusedTarget = target as Component;
+
                 ShowInteractionPrompt(prompt);
 
                 if (interactAction.action.WasPressedThisFrame())
@@ -129,15 +178,21 @@ public class PlayerInteractor : MonoBehaviour
 
         Vector3 position =
             HeldItem.GetPlacementPosition(hit, rotation);
+        
+        PlacementCandidateItem = HeldItem;
+        PlacementPosition = position;
+        PlacementRotation = rotation;
 
         if (!HeldItem.HasReleaseSpace(position, rotation))
         {
+            CurrentAimState = AimState.PlacementBlocked;
             if (promptText != null)
                 promptText.text = "Not enough space";
 
             return;
         }
 
+        CurrentAimState = AimState.PlacementValid;
         ShowInteractionPrompt($"Place {HeldItem.ItemName}");
 
         if (interactAction.action.WasPressedThisFrame())
@@ -169,34 +224,72 @@ public class PlayerInteractor : MonoBehaviour
         return TryReleaseHeldItem(
             HeldItem.transform.position,
             HeldItem.transform.rotation,
-            Vector3.zero
+            GetInheritedMomentum(dropMomentumInheritance),
+            ReleaseKind.Dropped
         );
     }
 
     public bool TryThrow()
     {
-        if (HeldItem == null)
+        if (HeldItem == null || playerCamera == null)
             return false;
 
+        ItemDefinition definition = HeldItem.Definition;
+
+        float speedMultiplier = definition != null
+            ? definition.ThrowSpeedMultiplier
+            : 1f;
+
+        float spinMultiplier = definition != null
+            ? definition.ThrowSpinMultiplier
+            : 1f;
+
         Vector3 velocity =
-            playerCamera.transform.forward * throwSpeed;
+            playerCamera.transform.forward * (throwSpeed * speedMultiplier);
+
+        velocity += GetInheritedMomentum(
+            throwMomentumInheritance
+        );
+
+        Vector3 angularVelocity =
+            playerCamera.transform.right * (throwSpinSpeed * spinMultiplier);
 
         return TryReleaseHeldItem(
             HeldItem.transform.position,
             HeldItem.transform.rotation,
-            velocity
+            velocity,
+            ReleaseKind.Thrown,
+            angularVelocity
         );
+    }
+    
+    private Vector3 GetInheritedMomentum(float multiplier)
+    {
+        if (movementController == null ||
+            !movementController.isActiveAndEnabled)
+            return Vector3.zero;
+
+        Vector3 velocity = Vector3.ClampMagnitude(
+            movementController.PlanarVelocity,
+            movementController.SprintSpeed
+        );
+
+        return velocity * multiplier;
     }
 
     private bool TryReleaseHeldItem(
         Vector3 position,
         Quaternion rotation,
-        Vector3 velocity)
+        Vector3 velocity,
+        ReleaseKind releaseKind = ReleaseKind.Placed,
+        Vector3 angularVelocity = default)
     {
-        if (HeldItem == null)
+        CarryableItem item = HeldItem;
+
+        if (item == null)
             return false;
 
-        if (!HeldItem.HasReleaseSpace(position, rotation))
+        if (!item.HasReleaseSpace(position, rotation))
         {
             if (promptText != null)
                 promptText.text = "Not enough space";
@@ -204,8 +297,17 @@ public class PlayerInteractor : MonoBehaviour
             return false;
         }
 
-        HeldItem.Release(position, rotation, velocity);
+        item.Release(
+            position,
+            rotation,
+            velocity,
+            angularVelocity
+        );
+
         inventory.TakeSelectedItem();
+        ClearAimFeedback();
+
+        ItemReleased?.Invoke(item, releaseKind);
 
         return true;
     }
@@ -220,11 +322,22 @@ public class PlayerInteractor : MonoBehaviour
 
     public bool TryPlace(Transform placementPoint)
     {
-        if (HeldItem == null || placementPoint == null || placementPoint.childCount > 0)
+        CarryableItem item = HeldItem;
+
+        if (item == null ||
+            placementPoint == null ||
+            placementPoint.childCount > 0)
             return false;
 
-        HeldItem.Place(placementPoint);
+        item.Place(placementPoint);
         inventory.TakeSelectedItem();
+
+        ClearAimFeedback();
+
+        ItemReleased?.Invoke(
+            item,
+            ReleaseKind.Placed
+        );
 
         return true;
     }

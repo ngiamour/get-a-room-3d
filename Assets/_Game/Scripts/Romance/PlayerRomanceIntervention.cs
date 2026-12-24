@@ -4,6 +4,15 @@ using UnityEngine.InputSystem;
 
 public class PlayerRomanceIntervention : MonoBehaviour
 {
+    public enum AimState
+    {
+        None,
+        TargetReady,
+        TargetCooldown
+    }
+
+    public AimState CurrentAimState { get; private set; }
+    
     [Header("References")]
     [SerializeField] private Camera playerCamera;
     [SerializeField] private RomanceManager romanceManager;
@@ -22,6 +31,7 @@ public class PlayerRomanceIntervention : MonoBehaviour
 
     private void OnDisable()
     {
+        CurrentAimState = AimState.None;
         interveneAction?.action.Disable();
         if (interventionPrompt != null)
             interventionPrompt.text = "";
@@ -29,6 +39,7 @@ public class PlayerRomanceIntervention : MonoBehaviour
 
     private void Update()
     {
+        CurrentAimState = AimState.None;
         if (interventionPrompt != null)
             interventionPrompt.text = "";
 
@@ -75,6 +86,13 @@ public class PlayerRomanceIntervention : MonoBehaviour
             }
         }
 
+        if (customer != null)
+        {
+            CurrentAimState = tool.CooldownRemaining > 0f
+                ? AimState.TargetCooldown
+                : AimState.TargetReady;
+        }
+        
         if (interventionPrompt == null)
             return;
 
