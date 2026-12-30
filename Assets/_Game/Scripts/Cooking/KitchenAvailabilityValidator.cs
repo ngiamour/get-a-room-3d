@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 
 public class KitchenAvailabilityValidator : MonoBehaviour
 {
@@ -81,8 +82,23 @@ public class KitchenAvailabilityValidator : MonoBehaviour
         {
             hasMenuItems = true;
 
+            
             if (!available.Contains(item))
             {
+                Debug.Log("Available items: " +
+                          string.Join(", ", available.Select(i => i.name)));
+
+                Debug.Log("Valid recipes: " +
+                          string.Join(", ", recipes.Select(r => r.name)));
+
+                foreach (RecipeDefinition recipe in recipes)
+                {
+                    Debug.Log(recipe.name + " missing ingredients: " +
+                              string.Join(", ", recipe.Ingredients
+                                  .Where(i => !available.Contains(i))
+                                  .Select(i => i.name)));
+                }
+
                 reason = "Cannot prepare " + item.DisplayName;
                 return false;
             }

@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.95896, y: 1, z: 1.29326}
-  m_LocalScale: {x: 0.25, y: 0.04, z: 0.2}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -43,7 +43,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 424283686626717116}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 2393082204742230921, guid: 2051fb495b8d74040bc62d212ccd99fc, type: 3}
 --- !u!23 &6216274277882073583
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -69,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fd2a0d33380afc948bd66cc3ea1d06ce, type: 2}
+  - {fileID: 2100000, guid: cf663fd09b534194c9a1ec3e42e723ff, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -112,7 +112,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  m_Size: {x: 0.099999994, y: 0.005, z: 0.099999994}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &758012461478733959
 MonoBehaviour:
@@ -128,6 +128,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarryableItem
   itemName: Cheese
   definition: {fileID: 11400000, guid: a7f2b1ec5d82f9d4d802e169922ce82a, type: 2}
+  minimumImpactSpeed: 1.2
+  impactFeedbackCooldown: 0.15
+  logImpacts: 0
 --- !u!54 &2403663505629253968
 Rigidbody:
   m_ObjectHideFlags: 0

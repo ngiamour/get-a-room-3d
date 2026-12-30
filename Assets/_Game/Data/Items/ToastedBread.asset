@@ -15,3 +15,7 @@ MonoBehaviour:
   displayName: Toasted Bread
   icon: {fileID: 0}
   worldPrefab: {fileID: 1206715899351541402, guid: 602eea34eb7f0d843aa22656637c110d, type: 3}
+  heldPositionOffset: {x: 0, y: 0.035, z: -0.15}
+  heldRotationOffset: {x: 0, y: 0, z: 0}
+  throwSpeedMultiplier: 1
+  throwSpinMultiplier: 1

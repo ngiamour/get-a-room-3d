@@ -60,6 +60,9 @@ public class RomanceManager : MonoBehaviour
 
     private readonly HashSet<CustomerAgent> busyCustomers =
         new HashSet<CustomerAgent>();
+    
+    private readonly HashSet<CustomerAgent> smilingCustomers =
+        new HashSet<CustomerAgent>();
 
     private void Update()
     {
@@ -136,6 +139,51 @@ public class RomanceManager : MonoBehaviour
                 busyCustomers.Add(pair.Second);
             }
         }
+        UpdateRomanceExpressions();
+    }
+    
+    private void UpdateRomanceExpressions()
+    {
+        foreach (CustomerAgent customer in smilingCustomers)
+        {
+            if (customer != null && !busyCustomers.Contains(customer))
+            {
+                customer.GetComponent<CustomerFacialExpressionDriver>()
+                    ?.SetExpression(
+                        CustomerFacialExpressionDriver.Expression.Neutral
+                    );
+            }
+        }
+
+        foreach (CustomerAgent customer in busyCustomers)
+        {
+            if (customer != null && !smilingCustomers.Contains(customer))
+            {
+                customer.GetComponent<CustomerFacialExpressionDriver>()
+                    ?.SetExpression(
+                        CustomerFacialExpressionDriver.Expression.Smile01
+                    );
+            }
+        }
+
+        smilingCustomers.Clear();
+        smilingCustomers.UnionWith(busyCustomers);
+    }
+
+    private void OnDisable()
+    {
+        foreach (CustomerAgent customer in smilingCustomers)
+        {
+            if (customer != null)
+            {
+                customer.GetComponent<CustomerFacialExpressionDriver>()
+                    ?.SetExpression(
+                        CustomerFacialExpressionDriver.Expression.Neutral
+                    );
+            }
+        }
+
+        smilingCustomers.Clear();
     }
     
     private float SampleRange(float minimum, float maximum)
@@ -277,6 +325,18 @@ public class RomanceManager : MonoBehaviour
             pair.EndIncident(
                 SampleRange(minCooldown, maxCooldown)
             );
+
+            pair.First.GetComponent<CustomerFacialExpressionDriver>()
+                ?.PlayReaction(
+                    CustomerFacialExpressionDriver.Expression.Surprised,
+                    1.5f
+                );
+
+            pair.Second.GetComponent<CustomerFacialExpressionDriver>()
+                ?.PlayReaction(
+                    CustomerFacialExpressionDriver.Expression.Surprised,
+                    1.5f
+                );
 
             return true;
         }

@@ -127,7 +127,7 @@ public class PlayerInventory : MonoBehaviour
         if (item == null)
             return;
 
-        item.PickUp(holdPoint);
+        item.Equip(holdPoint);
         item.gameObject.SetActive(true);
     }
 

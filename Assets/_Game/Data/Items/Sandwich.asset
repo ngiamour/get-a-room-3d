@@ -15,3 +15,7 @@ MonoBehaviour:
   displayName: Sandwich
   icon: {fileID: 0}
   worldPrefab: {fileID: 3118356116883229586, guid: 081c1a5263b0731429e901c750024c91, type: 3}
+  heldPositionOffset: {x: 0, y: 0.035, z: -0.15}
+  heldRotationOffset: {x: 0, y: 0, z: 0}
+  throwSpeedMultiplier: 1
+  throwSpinMultiplier: 1

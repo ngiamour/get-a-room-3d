@@ -100,6 +100,12 @@ public class PlayerRomanceIntervention : MonoBehaviour
                     customer.Order.ApplySatisfactionPenalty(
                         tool.IncorrectInterventionPenalty
                     );
+                    
+                    customer.GetComponent<CustomerFacialExpressionDriver>()
+                        ?.PlayReaction(
+                            CustomerFacialExpressionDriver.Expression.Angry01,
+                            2f
+                        );
 
                     outcome =
                         InterventionOutcome.IncorrectIntervention;

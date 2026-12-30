@@ -14,4 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
   displayName: Air Horn
   icon: {fileID: 0}
-  worldPrefab: {fileID: 8882951007602661360, guid: 12c793d128bbd6d4da61613d46c9b2ea, type: 3}
+  worldPrefab: {fileID: 4175394086269550477, guid: 81405dd088492884aa632f0a8a386af7, type: 3}
+  heldPositionOffset: {x: 0, y: 0.035, z: -0.2}
+  heldRotationOffset: {x: 0, y: 0, z: 0}
+  throwSpeedMultiplier: 1
+  throwSpinMultiplier: 1

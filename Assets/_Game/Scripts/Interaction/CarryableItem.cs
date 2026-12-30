@@ -89,6 +89,20 @@ public class CarryableItem : MonoBehaviour, IInteractible
         transform.localPosition = Vector3.zero;
         transform.localRotation = Quaternion.identity;
     }
+    
+    public void Equip(Transform holdPoint)
+    {
+        PickUp(holdPoint);
+
+        if (definition == null)
+            return;
+
+        transform.localPosition =
+            definition.HeldPositionOffset;
+
+        transform.localRotation =
+            Quaternion.Euler(definition.HeldRotationOffset);
+    }
 
     public void Place(Transform placementPoint)
     {

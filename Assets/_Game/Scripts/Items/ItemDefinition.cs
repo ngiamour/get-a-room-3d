@@ -10,6 +10,10 @@ public class ItemDefinition : ScriptableObject
     [SerializeField] private Sprite icon;
     [SerializeField] private CarryableItem worldPrefab;
     
+    [Header("Held Item Pose")]
+    [SerializeField] private Vector3 heldPositionOffset = Vector3.zero;
+    [SerializeField] private Vector3 heldRotationOffset = Vector3.zero;
+    
     [Header("Physics")]
     [SerializeField, Min(0.1f)]
     private float throwSpeedMultiplier = 1f;
@@ -26,4 +30,7 @@ public class ItemDefinition : ScriptableObject
 
     public float ThrowSpinMultiplier =>
         throwSpinMultiplier;
+    
+    public Vector3 HeldPositionOffset => heldPositionOffset;
+    public Vector3 HeldRotationOffset => heldRotationOffset;
 }
