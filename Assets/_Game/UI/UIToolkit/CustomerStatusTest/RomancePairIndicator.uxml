@@ -1,0 +1,30 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="RomancePairIndicator.uss" />
+
+    <ui:VisualElement name="marker"
+                      class="romance-marker"
+                      picking-mode="Ignore">
+
+        <ui:VisualElement name="icon"
+                          class="romance-icon"
+                          picking-mode="Ignore" />
+
+        <ui:Label name="action-label"
+                  text="HOLDING HANDS"
+                  class="romance-label"
+                  picking-mode="Ignore" />
+
+        <ui:VisualElement name="grace-track"
+                          class="grace-track"
+                          picking-mode="Ignore">
+
+            <ui:VisualElement name="grace-fill"
+                              class="grace-fill"
+                              picking-mode="Ignore" />
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

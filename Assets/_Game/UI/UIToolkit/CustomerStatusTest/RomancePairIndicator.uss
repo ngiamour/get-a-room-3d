@@ -1,0 +1,61 @@
+.romance-marker {
+    width: 96px;
+    height: 94px;
+
+    background-color: #fff3db;
+
+    border-width: 3px;
+    border-color: #e5aa44;
+    border-radius: 22px;
+
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.romance-icon {
+    width: 46px;
+    height: 46px;
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.romance-label {
+    font-size: 11px;
+
+    color: #694d28;
+
+    margin: 3px 0;
+
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.grace-track {
+    width: 64px;
+    height: 6px;
+
+    background-color: #ddcfb6;
+    border-radius: 3px;
+
+    overflow: hidden;
+}
+
+.grace-fill {
+    width: 100%;
+    height: 100%;
+
+    background-color: #e5aa44;
+    border-radius: 3px;
+}
+
+.romance-marker.is-violation {
+    background-color: #ffe4e4;
+    border-color: #dc4444;
+}
+
+.romance-marker.is-violation .romance-label {
+    color: #b52e35;
+}

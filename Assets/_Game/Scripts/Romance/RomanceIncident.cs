@@ -28,6 +28,7 @@ public class RomanceIncident
 {
     public RomanceBehaviour Behaviour { get; }
     public float GraceRemaining { get; private set; }
+    public float GraceDuration { get; }
 
     private readonly int violationPoints;
     private readonly float penaltyInterval;
@@ -37,7 +38,8 @@ public class RomanceIncident
     public RomanceIncident(RomanceIncidentRule rule)
     {
         Behaviour = rule.behaviour;
-        GraceRemaining = rule.gracePeriod;
+        GraceDuration = rule.gracePeriod;
+        GraceRemaining = GraceDuration;
 
         violationPoints = rule.violationPoints;
         penaltyInterval = Mathf.Max(0.1f, rule.penaltyInterval);
