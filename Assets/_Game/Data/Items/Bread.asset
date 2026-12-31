@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bread
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
   displayName: Bread
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: acac447b23cc54be1bfc375090e81d90, type: 3}
   worldPrefab: {fileID: 1206715899351541402, guid: 1c9e90b6c5c16974bb4eeb15d2f27c85, type: 3}
   heldPositionOffset: {x: 0, y: 0.035, z: -0.15}
   heldRotationOffset: {x: 0, y: 0, z: 0}

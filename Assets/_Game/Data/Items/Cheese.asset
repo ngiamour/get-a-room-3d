@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cheese
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
   displayName: Cheese
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 3ba5a88a0508a488a85c30169a8e18de, type: 3}
   worldPrefab: {fileID: 758012461478733959, guid: bd98005f05d7ffd4b8b39c4e26fefb43, type: 3}
   heldPositionOffset: {x: 0, y: 0.035, z: -0.15}
   heldRotationOffset: {x: 0, y: 0, z: 0}

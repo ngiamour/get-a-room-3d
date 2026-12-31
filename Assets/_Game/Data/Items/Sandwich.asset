@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sandwich
   m_EditorClassIdentifier: Assembly-CSharp::ItemDefinition
   displayName: Sandwich
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a9436a583a5db4ccfad049bc57c157d2, type: 3}
   worldPrefab: {fileID: 3118356116883229586, guid: 081c1a5263b0731429e901c750024c91, type: 3}
   heldPositionOffset: {x: 0, y: 0.035, z: -0.15}
   heldRotationOffset: {x: 0, y: 0, z: 0}
