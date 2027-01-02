@@ -1,0 +1,72 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+
+    <Style src="ManagementTheme.uss" />
+
+    <ui:VisualElement name="management-root"
+                      class="management-root"
+                      picking-mode="Ignore">
+
+        <ui:VisualElement name="header"
+                          class="management-header">
+
+            <ui:VisualElement class="header-top">
+
+                <ui:Label text="Restaurant Management"
+                          class="management-title" />
+
+                <ui:VisualElement class="header-right">
+
+                    <ui:VisualElement class="balance-container">
+                        <ui:Label text="Balance"
+                                  class="balance-caption" />
+
+                        <ui:Label name="balance-value"
+                                  text="100"
+                                  class="balance-value" />
+                    </ui:VisualElement>
+
+                    <ui:Button name="exit-button"
+                               text="Exit"
+                               class="exit-button" />
+
+                </ui:VisualElement>
+
+            </ui:VisualElement>
+
+            <ui:VisualElement class="navigation-tabs">
+
+                <ui:Button name="layout-tab"
+                           text="Layout"
+                           class="management-tab management-tab--active" />
+
+                <ui:Button name="shop-tab"
+                           text="Shop"
+                           class="management-tab" />
+
+                <ui:Button name="upgrades-tab"
+                           text="Upgrades"
+                           class="management-tab" />
+
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <ui:VisualElement name="pages"
+                          class="management-pages"
+                          picking-mode="Ignore">
+
+            <ui:VisualElement name="layout-page"
+                              class="management-page"
+                              picking-mode="Ignore" />
+
+            <ui:VisualElement name="shop-page"
+                              class="management-page management-page--hidden" />
+
+            <ui:VisualElement name="upgrades-page"
+                              class="management-page management-page--hidden" />
+
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>

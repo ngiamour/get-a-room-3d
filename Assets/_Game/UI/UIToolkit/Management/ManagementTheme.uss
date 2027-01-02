@@ -1,0 +1,206 @@
+/* =========================================
+   THEME VARIABLES
+   Change these to redesign the appearance.
+   ========================================= */
+
+:root {
+    --surface-primary: #263F40;
+    --surface-secondary: #365354;
+    --surface-hover: #496666;
+
+    --text-primary: #F3E4C6;
+    --text-secondary: #C6BDA8;
+
+    --accent-primary: #BD6540;
+    --accent-hover: #D17C57;
+    --accent-gold: #C8A56B;
+
+    --border-color: #9D875D;
+
+    --font-heading: url("/Assets/_Game/UI/Fonts/BreeSerif_UI.asset");
+    --font-body: url("/Assets/_Game/UI/Fonts/NunitoSans_UI.asset");
+
+    --header-height: 160px;
+    --tab-width: 220px;
+    --tab-height: 64px;
+
+    --corner-radius: 6px;
+    --transition-speed: 120ms;
+}
+
+
+/* =========================================
+   ROOT
+   ========================================= */
+
+.management-root {
+    flex-grow: 1;
+    flex-direction: column;
+
+    color: var(--text-primary);
+    -unity-font-definition: var(--font-body);
+}
+
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.management-header {
+    height: var(--header-height);
+    flex-shrink: 0;
+
+    background-color: var(--surface-primary);
+
+    padding-left: 32px;
+    padding-right: 32px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+
+    border-bottom-width: 2px;
+    border-bottom-color: var(--accent-gold);
+}
+
+.header-top {
+    flex-grow: 1;
+    flex-direction: row;
+
+    justify-content: space-between;
+    align-items: center;
+}
+
+.management-title {
+    -unity-font-definition: var(--font-heading);
+    font-size: 38px;
+    color: var(--text-primary);
+}
+
+.header-right {
+    flex-direction: row;
+    align-items: center;
+}
+
+
+/* =========================================
+   BALANCE
+   ========================================= */
+
+.balance-container {
+    min-width: 150px;
+    padding-left: 24px;
+    padding-right: 24px;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.balance-caption {
+    font-size: 18px;
+    color: var(--text-secondary);
+}
+
+.balance-value {
+    font-size: 32px;
+    color: var(--accent-gold);
+
+    -unity-font-definition: var(--font-heading);
+}
+
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.navigation-tabs {
+    height: 72px;
+
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.management-tab {
+    width: var(--tab-width);
+    height: var(--tab-height);
+
+    margin-left: 8px;
+    margin-right: 8px;
+
+    background-color: var(--surface-secondary);
+    color: var(--text-primary);
+
+    -unity-font-definition: var(--font-heading);
+    font-size: 28px;
+    -unity-text-align: middle-center;
+
+    border-width: 2px;
+    border-color: var(--border-color);
+    border-radius: var(--corner-radius);
+
+    transition-property: background-color;
+    transition-duration: var(--transition-speed);
+}
+
+.management-tab:hover {
+    background-color: var(--surface-hover);
+}
+
+.management-tab--active {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-gold);
+}
+
+.management-tab--active:hover {
+    background-color: var(--accent-hover);
+}
+
+
+/* =========================================
+   EXIT BUTTON
+   ========================================= */
+
+.exit-button {
+    width: 110px;
+    height: 48px;
+
+    font-size: 24px;
+
+    color: var(--text-primary);
+    background-color: var(--surface-secondary);
+
+    -unity-font-definition: var(--font-heading);
+
+    border-width: 1px;
+    border-color: var(--border-color);
+    border-radius: var(--corner-radius);
+
+    transition-property: background-color;
+    transition-duration: var(--transition-speed);
+}
+
+.exit-button:hover {
+    background-color: var(--accent-primary);
+}
+
+
+/* =========================================
+   PAGE CONTAINERS
+   ========================================= */
+
+.management-pages {
+    flex-grow: 1;
+    position: relative;
+}
+
+.management-page {
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+
+.management-page--hidden {
+    display: none;
+}
