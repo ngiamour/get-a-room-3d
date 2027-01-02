@@ -15,12 +15,12 @@ MonoBehaviour:
   themeUss: {fileID: -4733365628477956816, guid: 5c8f6f802fd3e0c47b2ca4f817dc9797, type: 3}
   m_DisableNoThemeWarning: 0
   m_TargetTexture: {fileID: 0}
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_ColliderUpdateMode: 0
   m_ColliderIsTrigger: 1
   m_ScaleMode: 0
   m_ReferenceSpritePixelsPerUnit: 100
-  m_PixelsPerUnit: 100
+  m_PixelsPerUnit: 150
   m_Scale: 1
   m_ReferenceDpi: 96
   m_FallbackDpi: 96

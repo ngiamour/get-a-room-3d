@@ -1,0 +1,1022 @@
+fileFormatVersion: 2
+guid: 00da0bc14719eb84c8d6d654711569f1
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects: {}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: "\nClip 'Take 001' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'rig_Manny1:spine_03' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'rig_Manny1:spine_05' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'rig_Manny1:neck_02' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'rig_Manny1:calf_r' has translation animation that will be discarded.\n"
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 0
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Take 001
+      takeName: Take 001
+      internalID: 1827226128182048838
+      firstFrame: 235
+      lastFrame: 345
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 0
+      loopBlend: 0
+      loopBlendOrientation: 1
+      loopBlendPositionY: 1
+      loopBlendPositionXZ: 1
+      keepOriginalOrientation: 1
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 1
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000u
+      curves: []
+      events: []
+      transformMask: []
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 235
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human:
+    - boneName: rig_Manny1:pelvis
+      humanName: Hips
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thigh_l
+      humanName: LeftUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thigh_r
+      humanName: RightUpperLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:calf_l
+      humanName: LeftLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:calf_r
+      humanName: RightLowerLeg
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:foot_l
+      humanName: LeftFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:foot_r
+      humanName: RightFoot
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:spine_01
+      humanName: Spine
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:spine_02
+      humanName: Chest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:neck_01
+      humanName: Neck
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:head
+      humanName: Head
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:clavicle_l
+      humanName: LeftShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:clavicle_r
+      humanName: RightShoulder
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:upperarm_l
+      humanName: LeftUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:upperarm_r
+      humanName: RightUpperArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:lowerarm_l
+      humanName: LeftLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:lowerarm_r
+      humanName: RightLowerArm
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:hand_l
+      humanName: LeftHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:hand_r
+      humanName: RightHand
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ball_l
+      humanName: LeftToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ball_r
+      humanName: RightToes
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thumb_01_l
+      humanName: Left Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thumb_02_l
+      humanName: Left Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thumb_03_l
+      humanName: Left Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:index_metacarpal_l
+      humanName: Left Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:index_01_l
+      humanName: Left Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:index_02_l
+      humanName: Left Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:middle_metacarpal_l
+      humanName: Left Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:middle_01_l
+      humanName: Left Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:middle_02_l
+      humanName: Left Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ring_metacarpal_l
+      humanName: Left Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ring_01_l
+      humanName: Left Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ring_02_l
+      humanName: Left Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:pinky_metacarpal_l
+      humanName: Left Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:pinky_01_l
+      humanName: Left Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:pinky_02_l
+      humanName: Left Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thumb_01_r
+      humanName: Right Thumb Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thumb_02_r
+      humanName: Right Thumb Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:thumb_03_r
+      humanName: Right Thumb Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:index_metacarpal_r
+      humanName: Right Index Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:index_01_r
+      humanName: Right Index Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:index_02_r
+      humanName: Right Index Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:middle_metacarpal_r
+      humanName: Right Middle Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:middle_01_r
+      humanName: Right Middle Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:middle_02_r
+      humanName: Right Middle Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ring_metacarpal_r
+      humanName: Right Ring Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ring_01_r
+      humanName: Right Ring Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:ring_02_r
+      humanName: Right Ring Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:pinky_metacarpal_r
+      humanName: Right Little Proximal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:pinky_01_r
+      humanName: Right Little Intermediate
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:pinky_02_r
+      humanName: Right Little Distal
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    - boneName: rig_Manny1:spine_04
+      humanName: UpperChest
+      limit:
+        min: {x: 0, y: 0, z: 0}
+        max: {x: 0, y: 0, z: 0}
+        value: {x: 0, y: 0, z: 0}
+        length: 0
+        modified: 0
+    skeleton:
+    - name: af_Stand_Trans_RomHold_B(Clone)
+      parentName: 
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071068}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:root
+      parentName: af_Stand_Trans_RomHold_B(Clone)
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pelvis
+      parentName: rig_Manny1:root
+      position: {x: 0.00020810963, y: 0.0026641465, z: 0.9635334}
+      rotation: {x: -0.015287577, y: 0.7092032, z: -0.03020703, w: 0.7041908}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:spine_01
+      parentName: rig_Manny1:pelvis
+      position: {x: -0.036770526, y: 0.0000000146281565, z: -0.000000007627697}
+      rotation: {x: -0.00086512044, y: 0.00015601859, z: 0.1361216, w: 0.9906918}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:spine_02
+      parentName: rig_Manny1:spine_01
+      position: {x: -0.0679506, y: 0.000000014700926, z: -0.000000008119075}
+      rotation: {x: -0.0016742301, y: 0.00042768076, z: -0.033828214, w: 0.9994262}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:spine_03
+      parentName: rig_Manny1:spine_02
+      position: {x: -0.07238226, y: -0.0000000015818943, z: 0.0000000041837285}
+      rotation: {x: -0.001715026, y: 0.00020222462, z: -0.09896191, w: 0.9950897}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:spine_04
+      parentName: rig_Manny1:spine_03
+      position: {x: -0.085239016, y: -0.00000001638841, z: -0.000000018584467}
+      rotation: {x: -0.001720515, y: -0.00006336305, z: -0.054773893, w: 0.9984973}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:spine_05
+      parentName: rig_Manny1:spine_04
+      position: {x: -0.19439809, y: -0.000000016680648, z: -0.000000010529603}
+      rotation: {x: -0.001719461, y: -0.00017388364, z: -0.009548796, w: 0.9999529}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:neck_01
+      parentName: rig_Manny1:spine_05
+      position: {x: -0.11887772, y: -0.00000001733995, z: -0.0000000054847815}
+      rotation: {x: -0.006704453, y: -0.0051028104, z: 0.20076491, w: 0.97960323}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:neck_02
+      parentName: rig_Manny1:neck_01
+      position: {x: -0.051102586, y: -0.00000003176018, z: -0.000000007782993}
+      rotation: {x: -0.009017573, y: 0.00056947407, z: -0.016904006, w: 0.9998163}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:head
+      parentName: rig_Manny1:neck_02
+      position: {x: -0.049129773, y: 0.0000000030417424, z: 0.0000000059807386}
+      rotation: {x: -0.0012570125, y: 0.0037789159, z: -0.10044684, w: 0.99493444}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:clavicle_l
+      parentName: rig_Manny1:spine_05
+      position: {x: -0.05516274, y: 0.01314774, z: -0.014279046}
+      rotation: {x: 0.056941874, y: -0.7550605, z: 0.1230649, w: 0.6414798}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:upperarm_l
+      parentName: rig_Manny1:clavicle_l
+      position: {x: -0.17809524, y: -0.000000025051358, z: -0.00000007611325}
+      rotation: {x: 0.049243376, y: 0.05837997, z: -0.04745516, w: 0.9959493}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:lowerarm_l
+      parentName: rig_Manny1:upperarm_l
+      position: {x: -0.27771148, y: -0.000009131303, z: 0.0000139790955}
+      rotation: {x: 0.12109685, y: 0.007968735, z: 0.033932, w: 0.99202853}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:lowerarm_twist_02_l
+      parentName: rig_Manny1:lowerarm_l
+      position: {x: -0.09083691, y: -4.973799e-16, z: 5.684342e-16}
+      rotation: {x: 0.011477667, y: 0.014877391, z: -0.0174948, w: 0.9996704}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:lowerarm_twist_01_l
+      parentName: rig_Manny1:lowerarm_l
+      position: {x: -0.18167382, y: -2.842171e-16, z: 5.684342e-16}
+      rotation: {x: 0.011477666, y: 0.014877325, z: -0.0174948, w: 0.9996704}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:hand_l
+      parentName: rig_Manny1:lowerarm_l
+      position: {x: -0.2725108, y: 0.00000083675593, z: 0.00000023418049}
+      rotation: {x: -0.63219506, y: -0.040445425, z: -0.014201103, w: 0.77362263}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_metacarpal_l
+      parentName: rig_Manny1:hand_l
+      position: {x: -0.034445062, y: -0.003846808, z: -0.023793245}
+      rotation: {x: 0.02837245, y: -0.05906445, z: 0.032885652, w: 0.9973089}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_01_l
+      parentName: rig_Manny1:index_metacarpal_l
+      position: {x: -0.05877104, y: 0.00043185227, z: 0.002408733}
+      rotation: {x: -0.014565908, y: 0.033602547, z: -0.03561783, w: 0.9986942}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_02_l
+      parentName: rig_Manny1:index_01_l
+      position: {x: -0.04079991, y: 0.000000090273986, z: -0.000000007451549}
+      rotation: {x: -0.00000023748714, y: -0.0033720175, z: -0.03720484, w: 0.999302}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_03_l
+      parentName: rig_Manny1:index_02_l
+      position: {x: -0.02595001, y: -0.000000042776158, z: 0.00000003821608}
+      rotation: {x: 0, y: -0.00000054902677, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_metacarpal_l
+      parentName: rig_Manny1:hand_l
+      position: {x: -0.033758335, y: -0.007535707, z: -0.0018286436}
+      rotation: {x: -0.037202846, y: -0.0032823759, z: 0.03072064, w: 0.9988301}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_01_l
+      parentName: rig_Manny1:middle_metacarpal_l
+      position: {x: -0.060982153, y: 0.000000023019938, z: 0.000000007740425}
+      rotation: {x: -0.0389926, y: 0.005384136, z: -0.02866792, w: 0.9988137}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_02_l
+      parentName: rig_Manny1:middle_01_l
+      position: {x: -0.051689938, y: -0.00000008914143, z: 0.000000006559236}
+      rotation: {x: 0.0000003017483, y: 0.001512397, z: -0.035333984, w: 0.9993744}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_03_l
+      parentName: rig_Manny1:middle_02_l
+      position: {x: -0.024739988, y: 0.00000010345098, z: -0.000000017535466}
+      rotation: {x: 0.00000053579873, y: 0.0050834036, z: -0.118611924, w: 0.9929277}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thumb_01_l
+      parentName: rig_Manny1:hand_l
+      position: {x: -0.01992448, y: 0.0135660255, z: -0.02581536}
+      rotation: {x: 0.63608813, y: -0.07597994, z: 0.41132107, w: 0.64840883}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thumb_02_l
+      parentName: rig_Manny1:thumb_01_l
+      position: {x: -0.04378002, y: 9.860794e-10, z: -0.00000019790342}
+      rotation: {x: -0.108180426, y: -0.008456188, z: -0.03172676, w: 0.993589}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thumb_03_l
+      parentName: rig_Manny1:thumb_02_l
+      position: {x: -0.030860018, y: -0.0000000156161, z: 0.00000014721726}
+      rotation: {x: -0.00000101985, y: 0.004125113, z: -0.092839435, w: 0.9956726}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_metacarpal_l
+      parentName: rig_Manny1:hand_l
+      position: {x: -0.033143785, y: -0.0030591725, z: 0.02391111}
+      rotation: {x: -0.20983265, y: 0.030222658, z: 0.044028778, w: 0.97627777}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_01_l
+      parentName: rig_Manny1:pinky_metacarpal_l
+      position: {x: -0.04957574, y: -0.0014310841, z: -0.0019883981}
+      rotation: {x: 0.031339183, y: -0.02383139, z: -0.01920554, w: 0.99904007}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_02_l
+      parentName: rig_Manny1:pinky_01_l
+      position: {x: -0.038159974, y: -0.000000088604054, z: -0.0000000048804503}
+      rotation: {x: -0.0019122129, y: 0.010224185, z: -0.022605618, w: 0.9996904}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_03_l
+      parentName: rig_Manny1:pinky_02_l
+      position: {x: -0.020400004, y: 0.000000034690217, z: 0.0000000027497356}
+      rotation: {x: 0.00000008627567, y: 0.10180862, z: -0.23246421, w: 0.9672618}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_metacarpal_l
+      parentName: rig_Manny1:hand_l
+      position: {x: -0.03374304, y: -0.0054251687, z: 0.010917566}
+      rotation: {x: -0.11092981, y: 0.03262564, z: 0.06387638, w: 0.99123657}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_01_l
+      parentName: rig_Manny1:ring_metacarpal_l
+      position: {x: -0.0564551, y: -0.00041617473, z: -0.0002068997}
+      rotation: {x: 0.015880914, y: -0.00052019564, z: -0.023927255, w: 0.9995874}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_02_l
+      parentName: rig_Manny1:ring_01_l
+      position: {x: -0.04977003, y: -0.000000012983705, z: 0.000000017911237}
+      rotation: {x: 0.00000018253911, y: 0.0058306293, z: -0.02902439, w: 0.9995617}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_03_l
+      parentName: rig_Manny1:ring_02_l
+      position: {x: -0.022650117, y: -0.000000028588794, z: -0.000000008821335}
+      rotation: {x: 0.00000011367049, y: 0.03216072, z: -0.16006225, w: 0.9865829}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:weapon_l
+      parentName: rig_Manny1:hand_l
+      position: {x: 1.4210854e-16, y: 7.638334e-16, z: 1.4210854e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:upperarm_twist_01_l
+      parentName: rig_Manny1:upperarm_l
+      position: {x: -0.092570454, y: 1.1546319e-16, z: -9.947598e-16}
+      rotation: {x: -0.000053555912, y: 0.018790178, z: 0.0028496932, w: 0.9998194}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:upperarm_twist_02_l
+      parentName: rig_Manny1:upperarm_l
+      position: {x: -0.18514091, y: 1.0658141e-16, z: -1.4210854e-15}
+      rotation: {x: -2.4286129e-17, y: -9.443401e-17, z: -6.938894e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:clavicle_r
+      parentName: rig_Manny1:spine_05
+      position: {x: -0.055162247, y: 0.01314816, z: 0.014278721}
+      rotation: {x: 0.74459535, y: 0.12736742, z: 0.64690876, w: -0.10423257}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:upperarm_r
+      parentName: rig_Manny1:clavicle_r
+      position: {x: 0.17809626, y: 0.000000025777096, z: 0.000004477946}
+      rotation: {x: -0.09332319, y: 0.0629305, z: 0.00067465747, w: 0.9936449}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:lowerarm_r
+      parentName: rig_Manny1:upperarm_r
+      position: {x: 0.27770707, y: 0.000012156618, z: -0.00001259095}
+      rotation: {x: 0.11782825, y: -0.014468184, z: 0.02785095, w: 0.9925379}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:lowerarm_twist_02_r
+      parentName: rig_Manny1:lowerarm_r
+      position: {x: 0.09083662, y: -1.4210854e-16, z: -1.4210854e-16}
+      rotation: {x: 0.011477667, y: 0.014877391, z: -0.0174948, w: 0.9996704}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:lowerarm_twist_01_r
+      parentName: rig_Manny1:lowerarm_r
+      position: {x: 0.18167305, y: -7.105427e-17, z: 1.4210854e-16}
+      rotation: {x: 0.011477666, y: 0.014877325, z: -0.0174948, w: 0.9996704}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:hand_r
+      parentName: rig_Manny1:lowerarm_r
+      position: {x: 0.27250978, y: -0.00000079013654, z: -0.0000013742033}
+      rotation: {x: -0.63048273, y: -0.040875416, z: -0.016480703, w: 0.77495104}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_metacarpal_r
+      parentName: rig_Manny1:hand_r
+      position: {x: 0.033146773, y: 0.0030593534, z: -0.023912868}
+      rotation: {x: -0.2098215, y: 0.030217402, z: 0.044062432, w: 0.9762788}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_01_r
+      parentName: rig_Manny1:pinky_metacarpal_r
+      position: {x: 0.04957303, y: 0.001432679, z: 0.001989233}
+      rotation: {x: -0.040892664, y: -0.0540942, z: -0.0009876605, w: 0.9976977}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_02_r
+      parentName: rig_Manny1:pinky_01_r
+      position: {x: 0.03816033, y: 0.00000016897138, z: 0.00000030345166}
+      rotation: {x: 0.06529615, y: 0.011420459, z: -0.021704463, w: 0.99756455}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:pinky_03_r
+      parentName: rig_Manny1:pinky_02_r
+      position: {x: 0.020400025, y: -0.00000009170231, z: -0.00000028024388}
+      rotation: {x: -0.09876499, y: 0.10179184, z: -0.29684174, w: 0.94433516}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_metacarpal_r
+      parentName: rig_Manny1:hand_r
+      position: {x: 0.033742078, y: 0.0054299175, z: -0.010917816}
+      rotation: {x: -0.1109264, y: 0.032608896, z: 0.06392475, w: 0.9912344}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_01_r
+      parentName: rig_Manny1:ring_metacarpal_r
+      position: {x: 0.056457147, y: 0.00041443462, z: 0.00020677905}
+      rotation: {x: 0.006436075, y: -0.0090519665, z: -0.0285678, w: 0.9995302}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_02_r
+      parentName: rig_Manny1:ring_01_r
+      position: {x: 0.049770728, y: -0.0000003157082, z: -0.00000025839353}
+      rotation: {x: -0.0000021150329, y: 0.0054469146, z: -0.027098611, w: 0.99961793}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ring_03_r
+      parentName: rig_Manny1:ring_02_r
+      position: {x: 0.022649726, y: 0.0000004754327, z: -0.00000009600675}
+      rotation: {x: -0.0000006248291, y: 0.02842274, z: -0.14143464, w: 0.9895395}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_metacarpal_r
+      parentName: rig_Manny1:hand_r
+      position: {x: 0.033758, y: 0.0075400393, z: 0.0018280552}
+      rotation: {x: -0.03720237, y: -0.0033014736, z: 0.030784868, w: 0.99882805}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_01_r
+      parentName: rig_Manny1:middle_metacarpal_r
+      position: {x: 0.060983725, y: -0.0000011545114, z: 0.000000014513128}
+      rotation: {x: -0.0022062382, y: 0.0021951327, z: -0.030132413, w: 0.99954104}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_02_r
+      parentName: rig_Manny1:middle_01_r
+      position: {x: 0.051689915, y: -0.0000008390853, z: -0.0000003250799}
+      rotation: {x: 0.0000023422758, y: 0.0014443739, z: -0.03347143, w: 0.9994387}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:middle_03_r
+      parentName: rig_Manny1:middle_02_r
+      position: {x: 0.024740519, y: 0.0000004167023, z: 0.00000032109074}
+      rotation: {x: 0.0000015261396, y: 0.0038224563, z: -0.08914677, w: 0.9960112}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_metacarpal_r
+      parentName: rig_Manny1:hand_r
+      position: {x: 0.03444514, y: 0.0038516682, z: 0.023793086}
+      rotation: {x: 0.028370993, y: -0.059052855, z: 0.03296651, w: 0.99730694}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_01_r
+      parentName: rig_Manny1:index_metacarpal_r
+      position: {x: 0.058772113, y: -0.0004341563, z: -0.0024095231}
+      rotation: {x: -0.004164548, y: 0.033676777, z: -0.038607124, w: 0.99867815}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_02_r
+      parentName: rig_Manny1:index_01_r
+      position: {x: 0.040799297, y: 0.00000010970788, z: 0.00000031969796}
+      rotation: {x: -0.00000005308537, y: -0.0032252825, z: -0.03555479, w: 0.9993625}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:index_03_r
+      parentName: rig_Manny1:index_02_r
+      position: {x: 0.025950767, y: 0.00000035247822, z: -0.00000003816759}
+      rotation: {x: 0.00000005012007, y: -0.0052237436, z: -0.057655837, w: 0.99832284}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thumb_01_r
+      parentName: rig_Manny1:hand_r
+      position: {x: 0.019928379, y: -0.013566683, z: 0.025813274}
+      rotation: {x: 0.68541974, y: -0.11649999, z: 0.38250402, w: 0.60853773}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thumb_02_r
+      parentName: rig_Manny1:thumb_01_r
+      position: {x: 0.04377819, y: 0.0000043089267, z: -0.000001402956}
+      rotation: {x: -0.11041935, y: -0.011795012, z: -0.033982698, w: 0.993234}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thumb_03_r
+      parentName: rig_Manny1:thumb_02_r
+      position: {x: 0.03085962, y: -0.00000013163695, z: 0.0000004859638}
+      rotation: {x: 0.0000012311267, y: 0.0035190869, z: -0.0792024, w: 0.99685234}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:weapon_r
+      parentName: rig_Manny1:hand_r
+      position: {x: 1.563194e-15, y: -1.438849e-15, z: -7.105427e-16}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:upperarm_twist_01_r
+      parentName: rig_Manny1:upperarm_r
+      position: {x: 0.09256898, y: 0.00000010202638, z: -0.0000010078256}
+      rotation: {x: -0.000053555912, y: 0.018790178, z: 0.0028496932, w: 0.9998194}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:upperarm_twist_02_r
+      parentName: rig_Manny1:upperarm_r
+      position: {x: 0.18513796, y: 0.00000020405275, z: -0.0000020156513}
+      rotation: {x: 1.0408341e-17, y: -9.2048764e-17, z: 3.469447e-18, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thigh_r
+      parentName: rig_Manny1:pelvis
+      position: {x: 0.023657262, y: -0.0011946897, z: 0.09969092}
+      rotation: {x: -0.039500054, y: 0.10405566, z: 0.99293536, w: -0.04112987}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:calf_r
+      parentName: rig_Manny1:thigh_r
+      position: {x: -0.4334123, y: -0.0000047119734, z: 0.0000018931772}
+      rotation: {x: -0.006538372, y: -0.005207725, z: 0.03875435, w: 0.9992138}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:foot_r
+      parentName: rig_Manny1:calf_r
+      position: {x: -0.4221797, y: -0.000002691858, z: 0.0000010021104}
+      rotation: {x: 0.101821154, y: -0.034393143, z: -0.023947025, w: 0.9939196}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ball_r
+      parentName: rig_Manny1:foot_r
+      position: {x: -0.07009436, y: 0.15237597, z: -0.0053894445}
+      rotation: {x: -0.005023897, y: 0.0048414418, z: 0.70089024, w: 0.713235}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:calf_twist_02_r
+      parentName: rig_Manny1:calf_r
+      position: {x: -0.14072649, y: 6.217249e-17, z: 0.00037728949}
+      rotation: {x: -0.000092996044, y: -0.0022513394, z: -0.02324864, w: 0.9997272}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:calf_twist_01_r
+      parentName: rig_Manny1:calf_r
+      position: {x: -0.28145298, y: 7.5495166e-17, z: 0.00075457897}
+      rotation: {x: -0.000092996044, y: -0.0022513394, z: -0.02324864, w: 0.9997272}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thigh_twist_01_r
+      parentName: rig_Manny1:thigh_r
+      position: {x: -0.14447087, y: -2.6645352e-17, z: 0}
+      rotation: {x: 0.00002570541, y: -0.0022531126, z: 0.011408074, w: 0.9999324}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thigh_twist_02_r
+      parentName: rig_Manny1:thigh_r
+      position: {x: -0.28894174, y: -1.1546319e-16, z: -3.0198067e-16}
+      rotation: {x: 0.00002570541, y: -0.0022531126, z: 0.011408074, w: 0.9999324}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thigh_l
+      parentName: rig_Manny1:pelvis
+      position: {x: 0.023657119, y: -0.0011006333, z: -0.09969202}
+      rotation: {x: 0.079647206, y: 0.025336424, z: 0.014104446, w: 0.9964013}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:calf_l
+      parentName: rig_Manny1:thigh_l
+      position: {x: 0.43341285, y: 0.0000025922907, z: -0.0000017991648}
+      rotation: {x: -0.047200847, y: -0.0060870145, z: 0.06718799, w: 0.9966047}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:foot_l
+      parentName: rig_Manny1:calf_l
+      position: {x: 0.42218012, y: 0.0000013750671, z: -0.00000078296335}
+      rotation: {x: 0.109739795, y: -0.015066205, z: -0.024876073, w: 0.9935348}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ball_l
+      parentName: rig_Manny1:foot_l
+      position: {x: 0.070094444, y: -0.15237586, z: 0.005388852}
+      rotation: {x: 0.0033258302, y: -0.0042678695, z: 0.7129554, w: 0.70118856}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:calf_twist_02_l
+      parentName: rig_Manny1:calf_l
+      position: {x: 0.14072639, y: 1.11022296e-17, z: 2.1316282e-16}
+      rotation: {x: -0.000092996044, y: -0.0022513394, z: -0.02324864, w: 0.9997272}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:calf_twist_01_l
+      parentName: rig_Manny1:calf_l
+      position: {x: 0.28145278, y: 0.00000005067011, z: -0.00075448107}
+      rotation: {x: -0.000092996044, y: -0.0022513394, z: -0.02324864, w: 0.9997272}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thigh_twist_01_l
+      parentName: rig_Manny1:thigh_l
+      position: {x: 0.14447102, y: 1.7763568e-17, z: 3.5527136e-17}
+      rotation: {x: 0.00002570541, y: -0.0022531126, z: 0.011408074, w: 0.9999324}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:thigh_twist_02_l
+      parentName: rig_Manny1:thigh_l
+      position: {x: 0.28894204, y: -0.00000002268898, z: -0.00000008074864}
+      rotation: {x: 0.00002570541, y: -0.0022531126, z: 0.011408074, w: 0.9999324}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_foot_root
+      parentName: rig_Manny1:root
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_foot_l
+      parentName: rig_Manny1:ik_foot_root
+      position: {x: -0.13414857, y: 0.031112827, z: 0.088179044}
+      rotation: {x: 0.12523511, y: 0.7027519, z: -0.09383046, w: 0.6940114}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_foot_r
+      parentName: rig_Manny1:ik_foot_root
+      position: {x: 0.14408733, y: 0.0500248, z: 0.08717802}
+      rotation: {x: 0.6962656, y: 0.122624196, z: 0.6916303, w: -0.14773306}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_hand_root
+      parentName: rig_Manny1:root
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_hand_gun
+      parentName: rig_Manny1:ik_hand_root
+      position: {x: 0.2891875, y: -0.01422348, z: 0.9049793}
+      rotation: {x: -0.5647535, y: -0.3151335, z: 0.6266087, w: -0.43486306}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_hand_l
+      parentName: rig_Manny1:ik_hand_gun
+      position: {x: -0.009093241, y: -0.5108451, z: 0.27232775}
+      rotation: {x: 0.04267676, y: 0.84968495, z: -0.52518564, w: 0.019855458}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:ik_hand_r
+      parentName: rig_Manny1:ik_hand_gun
+      position: {x: -0.000000012612549, y: 0.000000025775593, z: 0.000000006670085}
+      rotation: {x: -6.658978e-16, y: 0.000000017941238, z: 0.00000003711549, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:interaction
+      parentName: rig_Manny1:root
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    - name: rig_Manny1:center_of_mass
+      parentName: rig_Manny1:root
+      position: {x: -0, y: 0, z: 0}
+      rotation: {x: 0, y: -0, z: -0, w: 1}
+      scale: {x: 1, y: 1, z: 1}
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 3
+  humanoidOversampling: 1
+  avatarSetup: 1
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

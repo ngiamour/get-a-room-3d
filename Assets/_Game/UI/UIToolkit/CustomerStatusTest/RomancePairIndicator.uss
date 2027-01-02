@@ -52,8 +52,9 @@
 }
 
 .romance-marker.is-violation {
-    background-color: #ffe4e4;
-    border-color: #dc4444;
+    background-color: #ffcaca;
+    border-color: #e32636;
+    border-width: 5px;
 }
 
 .romance-marker.is-violation .romance-label {
